@@ -1,23 +1,27 @@
 // De jongen van korrels, bemonsterd uit de foto van Menno op zijn vierde.
-// Alles drijft in een stroming. Beweeg over hem heen en je ziet zijn kunst in hem zitten.
-// Scroll je, dan gaat hij trillen, springen zijn ogen open en komt alles eruit (zie ook spill.js).
-const PHOTO = 'art/menno-4.jpg', MASK = 'art/menno-4-mask.png', WORD = 'BABY';
+// Alles drijft in een stroming. Beweeg over hem heen en je ziet zijn kunst in hem zitten, steeds andere.
+// Scroll je, dan trekken er kleurgolven door hem heen, buigt hij voorover en hangt hij als een reus boven je (zie ook spill.js).
+const PHOTO = 'art/menno-4.jpg', MASK = 'art/menno-4-mask.png';
 const RATIO = 1181 / 1774;
-const MOUTH = [.514, .562], EYES = [[.4655, .4195], [.5672, .418]];   // plek in de foto (0..1)
+const MOUTH = [.514, .562];   // plek in de foto (0..1)
 const GRAIN = [.925, .91, .866];
-const DUST = -1, LETTER = 2, NEAR = 3;             // soorten korrels, naast het gezicht zelf (diepte 0..1)
+const DUST = -1, NEAR = 3;             // soorten korrels, naast het gezicht zelf (diepte 0..1)
 const D = 12, V = 6, TRAIL = 7, GX = 40, GY = 28;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = t => t * t * (3 - 2 * t);
+// De muur van kunst in hem: stenen in gulden verhouding, elke rij een halve steen verschoven
+const BW = .17, BH = BW / 1.618, COLS = 8, ROWS = 7, BRICKS = COLS * ROWS, CW = 340, CH = 226, ACROSS = 6, DOWN = 9;
+const NECK = .52;
 const image = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
 export function startBoy(calm, works) {
   const canvas = document.querySelector('.boy'), stage = canvas.parentElement;
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
-  const api = { mouth: [0, 0], eyes: [[0, 0], [0, 0]], progress: 0, force: 0, gaze: 0, kick: 0, face: 0, shake: [0, 0] };
+  const api = { mouth: [0, 0], progress: 0, kick: 0, face: 0, shake: [0, 0] };
   let W, H, dpr, fx, fy, fw, N = 0, d, data, tint, inside, born = 0, open = 0, last = 0, running = false;
   const mouse = { x: -9999, y: -9999, tx: 0, ty: 0, on: 0, seen: 0, power: 0 };
-  const trail = new Float32Array(TRAIL * 3), flow = new Float32Array(GX * GY * 2);
+  const trail = new Float32Array(TRAIL * 3), flow = new Float32Array(GX * GY * 2), waves = new Float32Array(15);
+  let ripple = 0;
 
   const layout = () => {
     W = stage.offsetWidth; H = stage.offsetHeight; dpr = Math.min(devicePixelRatio || 1, 2);
@@ -28,22 +32,61 @@ export function startBoy(calm, works) {
     fx = (phone ? W * .5 : W * .618) - fw * MOUTH[0];
     fy = H - fw * RATIO + (phone ? 0 : H * .02);
     const at = ([u, v]) => [fx + fw * u, fy + fw * RATIO * v];
-    api.mouth = at(MOUTH); api.eyes = EYES.map(at); api.face = fw;
+    api.mouth = at(MOUTH); api.face = fw;
     gl?.viewport(0, 0, canvas.width, canvas.height);
   };
 
-  // Het kleed van kunst dat in hem zit: rijen werken naast elkaar, zo breed als de foto
-  const weave = async () => {
-    const c = Object.assign(document.createElement('canvas'), { width: 2048, height: 1024 }), g = c.getContext('2d', { willReadFrequently: true });
-    const loud = works.filter(w => ['painting', 'drawing', 'collage', 'digital'].includes(w.kind)).sort((a, b) => (b.color?.[1] ?? 0) - (a.color?.[1] ?? 0));
-    const pics = (await Promise.all(loud.slice(0, 26).map(w => image(`${w.images[0].src}-s.jpg`).catch(() => null)))).filter(Boolean);
-    const rows = 5, h = c.height / rows;
-    for (let r = 0, k = 0; r < rows; r++) for (let x = -h * ((r * .618) % 1); x < c.width; k++) {
-      const im = pics[(k * 7) % pics.length], t = .1, w = h * im.width / im.height;      // rand eraf, dan blijft er kleur over
-      g.drawImage(im, im.width * t, im.height * t, im.width * (1 - 2 * t), im.height * (1 - 2 * t), x, r * h, w, h);
-      x += w;
-    }
+  // Alle kunst op één vel: eerst een handvol, de rest komt erbij terwijl jij al kijkt
+  const wall = { value: new Float32Array(BRICKS).fill(-1), slot: new Int16Array(BRICKS).fill(-1), size: new Float32Array(BRICKS).fill(1), swap: new Uint8Array(BRICKS), seen: new Uint8Array(BRICKS), queue: [], next: 0 };
+  const sources = () => {
+    const mine = works.filter(w => w.kind !== 'photo').sort((a, b) => (b.color?.[1] ?? 0) - (a.color?.[1] ?? 0)), out = [];
+    for (let k = 0; k < 9; k++) for (const w of mine) if (w.images[k]) out.push(w.images[k].src);
+    return out.slice(0, innerWidth < 860 ? 30 : ACROSS * DOWN);
+  };
+  const tile = async (src, k, g) => {
+    const im = await image(`${src}-s.jpg`), t = .08, r = 1.618;       // rand eraf, dan blijft er kleur over
+    let w = im.width * (1 - 2 * t), h = im.height * (1 - 2 * t);
+    if (w / h > r) w = h * r; else h = w / r;
+    g.drawImage(im, (im.width - w) / 2, (im.height - h) / 2, w, h, k % ACROSS * CW, (k / ACROSS | 0) * CH, CW, CH);
+    const px = g.getImageData(k % ACROSS * CW + 40, (k / ACROSS | 0) * CH + 40, CW - 80, CH - 80).data;
+    let sum = 0; for (let i = 1; i < px.length; i += 164) sum += px[i];
+    if (sum / (px.length / 164) > 48) wall.queue.push(k);               // heel donker werk lijkt hier op een gat
+  };
+  const FIRST = 18;
+  const weave = async list => {
+    const c = Object.assign(document.createElement('canvas'), { width: 2048, height: 2048 }), g = c.getContext('2d', { willReadFrequently: true });
+    await Promise.all(list.slice(0, FIRST).map((s, k) => tile(s, k, g).catch(() => {})));
     return c;
+  };
+  const weaveRest = async (c, list) => {
+    const g = c.getContext('2d');
+    for (let k = FIRST; k < list.length; k += 6) {
+      await Promise.all(list.slice(k, k + 6).map((s, n) => tile(s, k + n, g).catch(() => {})));
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c);
+    }
+  };
+  // Een nieuw werk voor deze steen, nooit een dat al in de buurt hangt
+  const renew = b => {
+    const x = b % COLS, y = b / COLS | 0, q = wall.queue;
+    const close = new Set();
+    for (let o = 0; o < BRICKS; o++) if (Math.abs(o % COLS - x) <= 2 && Math.abs((o / COLS | 0) - y) <= 2) close.add(wall.slot[o]);
+    const k = Math.max(0, q.findIndex(s => !close.has(s))), [s] = q.splice(k, 1);
+    q.push(s); wall.slot[b] = s;
+  };
+  const turn = (now, dt) => {
+    const visible = [];
+    for (let b = 0; b < BRICKS; b++) {
+      const y = b / COLS | 0, px = fx + fw * BW * (b % COLS + .5 - (y % 2) * .5), py = fy + fw * BH * (y + .5);
+      let in_ = 0;
+      for (let i = 0; i < TRAIL; i++) if (Math.hypot(trail[i * 3] - px, trail[i * 3 + 1] - py) < trail[i * 3 + 2] + fw * BW * .6) in_ = 1;
+      if (wall.slot[b] < 0 || (wall.seen[b] && !in_)) { renew(b); wall.size[b] = 1; wall.swap[b] = 0; }    // ben je weg, dan hangt er straks iets anders
+      wall.seen[b] = in_;
+      if (in_) visible.push(b);
+      if (wall.swap[b]) { wall.size[b] -= dt * 4; if (wall.size[b] <= 0) { wall.size[b] = 0; wall.swap[b] = 0; renew(b); } }
+      else wall.size[b] = Math.min(1, wall.size[b] + dt * 4);
+      wall.value[b] = wall.slot[b] + wall.size[b] * .9;
+    }
+    if (now > wall.next && visible.length) { wall.next = now + 1500; wall.swap[visible[Math.random() * visible.length | 0]] = 1; }  // en blijf je, dan rouleert het door
   };
 
   const sample = (photo, mask, art) => {
@@ -51,7 +94,7 @@ export function startBoy(calm, works) {
     const g = c.getContext('2d', { willReadFrequently: true });
     g.drawImage(photo, 0, 0, w, h); const px = g.getImageData(0, 0, w, h).data;
     g.clearRect(0, 0, w, h); g.drawImage(mask, 0, 0, w, h); const mk = g.getImageData(0, 0, w, h).data;
-    const ax = art.getContext('2d').getImageData(0, 0, art.width, art.height).data;
+    const ax = art.getContext('2d').getImageData(0, 0, CW * ACROSS, CH * 3).data;
     const lum = new Float32Array(w * h), soft = new Float32Array(w * h);
     for (let i = 0; i < w * h; i++) lum[i] = (px[i * 4] * .3 + px[i * 4 + 1] * .59 + px[i * 4 + 2] * .11) / 255;
     // Plaatselijk contrast: ogen, neus en vingers blijven leesbaar in zo weinig korrels
@@ -61,8 +104,8 @@ export function startBoy(calm, works) {
       const a = Math.max(0, x - R), b = Math.min(w, x + R), t = Math.max(0, y - R), u = Math.min(h, y + R);
       soft[y * w + x] = (sum[u * (w + 1) + b] - sum[t * (w + 1) + b] - sum[u * (w + 1) + a] + sum[t * (w + 1) + a]) / ((b - a) * (u - t));
     }
-    const small = W < 860, face = small ? 17000 : 44000, letters = small ? 1100 : 2800, dust = small ? 1100 : 3200, near = small ? 60 : 150;
-    N = face + letters + dust + near;
+    const small = W < 860, face = small ? 17000 : 44000, dust = small ? 1100 : 3200, near = small ? 60 : 150;
+    N = face + dust + near;
     d = new Float32Array(N * D); data = new Float32Array(N * V); tint = new Uint8Array(N * 4);
     // per korrel: thuis x,y | diepte | plek x,y | snelheid x,y | helderheid | toeval | los (seconden) | kleur 0..1 | maat
     let i = 0;
@@ -91,22 +134,22 @@ export function startBoy(calm, works) {
     }
     N -= face - i;
     const face2 = i;
-    // Het woord in zijn ogen
-    const t = Object.assign(document.createElement('canvas'), { width: 420, height: 150 }).getContext('2d', { willReadFrequently: true });
-    t.font = '900 150px Satoshi, Arial'; t.textAlign = 'center'; t.textBaseline = 'middle'; t.scale(Math.min(1, 410 / t.measureText(WORD).width), 1);
-    t.fillText(WORD, 210 / t.getTransform().a, 80);
-    const tx = t.getImageData(0, 0, 420, 150).data;
-    while (i < face2 + letters) {
-      const x = Math.random() * 420 | 0, y = Math.random() * 150 | 0;
-      if (tx[(y * 420 + x) * 4 + 3] < 128) continue;
-      const e = EYES[i % 2];
-      put(e[0] + (x / 420 - .5) * .084, e[1] * RATIO + (y / 150 - .53) * .041, LETTER, 1, 1);
+    // Vijf kleuren uit zijn eigen werk voor de golven
+    for (let k = 0; k < 5; k++) {
+      let best = -1;
+      for (let n = 0; n < 400; n++) {
+        const o = (Math.random() * ax.length / 4 | 0) * 4, r = ax[o] / 255, g = ax[o + 1] / 255, b = ax[o + 2] / 255, hi = Math.max(r, g, b), lo = Math.min(r, g, b);
+        let far = 1;
+        for (let m = 0; m < k; m++) far = Math.min(far, Math.hypot(waves[m * 3] - r, waves[m * 3 + 1] - g, waves[m * 3 + 2] - b));
+        const score = (hi - lo) * hi * Math.min(far, .8);
+        if (score > best) { best = score; waves.set([r, g, b], k * 3); }
+      }
     }
-    while (i < face2 + letters + dust) { const far = Math.random(); put(Math.random(), Math.random(), DUST, .16 + far * far * .5, .5 + far * far * 1.1); }
+    while (i < face2 + dust) { const far = Math.random(); put(Math.random(), Math.random(), DUST, .16 + far * far * .5, .5 + far * far * 1.1); }
     while (i < N) put(Math.random(), Math.random(), NEAR, .05 + Math.random() * .1, 5 + Math.random() ** 2.6 * 30);
     // Vaste ballen in zijn lijf, die pas groeien waar je kijkt
-    const list = [], step = small ? .0098 : .0056;
-    for (let v = step; v < RATIO; v += step * .866) for (let u = (Math.round(v / (step * .866)) % 2) * step / 2; u < 1; u += step) {
+    const list = [], step = small ? .0088 : .0047;
+    for (let v = step; v < RATIO; v += step) for (let u = step / 2; u < 1; u += step) {
       if (mk[((v / RATIO * h | 0) * w + (u * w | 0)) * 4 + 3] > 128) list.push(u, v, Math.random());
     }
     inside = { points: new Float32Array(list), n: list.length / 3, step };
@@ -120,24 +163,29 @@ export function startBoy(calm, works) {
       const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, `precision mediump float;${f}`)); gl.linkProgram(p);
       return { p, a: n => gl.getAttribLocation(p, n), ...Object.fromEntries(uniforms.map(n => [n, gl.getUniformLocation(p, n)])) };
     };
-    P1 = program(`${LENS}attribute vec4 a;attribute vec2 b;attribute vec3 c;uniform vec2 r;varying vec4 v;varying float s;
+    P1 = program(`${LENS}attribute vec4 a;attribute vec2 b;attribute vec3 c;uniform vec2 r;uniform vec3 w[5];varying vec4 v;varying float s;
       void main(){gl_Position=vec4(a.x/r.x*2.-1.,1.-a.y/r.y*2.,0,1);gl_PointSize=a.z;float m=b.y>.5?lens(a.xy):0.;
-      v=vec4(mix(vec3(${GRAIN.join()}),c,b.x),a.w*(1.-m*.93));s=a.z;}`,
-      `varying vec4 v;varying float s;void main(){float q=length(gl_PointCoord-.5);float e=v.a*smoothstep(.5,s>16.?.12:.3,q);gl_FragColor=vec4(v.rgb,1)*e;}`, ['r', 'L']);
-    P2 = program(`${LENS}attribute vec3 a;uniform vec2 r;uniform vec4 f;uniform vec4 k;varying vec2 t;varying float s;varying float g;
-      void main(){vec2 p=f.xy+a.xy*f.z;p+=vec2(sin(a.y*40.+k.x*1.3),cos(a.x*36.+k.x*1.1))*f.z*.0016+k.zw;
-      float m=lens(p);gl_Position=vec4(p.x/r.x*2.-1.,1.-p.y/r.y*2.,0,1);
-      s=m*(.72+.5*a.z)*k.y*f.z*f.w*1.16;gl_PointSize=m>.01?s:0.;if(m<.01)gl_Position=vec4(2,2,2,1);
-      t=vec2(a.x+sin(a.y*9.+k.x*.35)*.018,a.y*${(1 / RATIO).toFixed(4)}+sin(a.x*7.+k.x*.3)*.022);g=s/(f.z*f.w);}`,
-      `uniform sampler2D i;varying vec2 t;varying float s;varying float g;void main(){vec2 q=gl_PointCoord-.5;float e=smoothstep(.5,.5-1.2/max(s,2.),length(q));
-      gl_FragColor=vec4(texture2D(i,t+q*vec2(g,g*${(1 / RATIO).toFixed(4)})).rgb,1)*e;}`, ['r', 'L', 'f', 'k', 'i']);
+      vec3 k=c;float x=b.x;if(x>1.5){float n=floor((x-2.)/2.);x=x-2.-n*2.;k=w[int(n)];}
+      v=vec4(mix(vec3(${GRAIN.join()}),k,x),a.w*(1.-m*.93));s=a.z;}`,
+      `varying vec4 v;varying float s;void main(){float q=length(gl_PointCoord-.5);float e=v.a*smoothstep(.5,s>16.?.12:.3,q);gl_FragColor=vec4(v.rgb,1)*e;}`, ['r', 'L', 'w']);
+    P2 = program(`${LENS}attribute vec3 a;uniform vec2 r;uniform vec4 f;uniform vec4 k;uniform float B[${BRICKS}];varying vec2 t;varying vec2 g;varying float s;
+      void main(){vec2 p=f.xy+a.xy*f.z;float m=lens(p);
+      float row=floor(a.y/${BH.toFixed(5)}),c=a.x/${BW}+.5*mod(row,2.),col=floor(c);float b=B[int(row*${COLS}.+col)];float slot=floor(b);
+      vec2 q=vec2(c-col,a.y/${BH.toFixed(5)}-row);float e=min(min(q.x,1.-q.x)*1.618,min(q.y,1.-q.y));
+      m=clamp(m*3.-a.z*.8,0.,1.)*smoothstep(-.012,.03,e-a.z*.02)*smoothstep(0.,1.,clamp(fract(b)/.9*1.6-a.z*.6,0.,1.));
+      p+=vec2(sin(a.y*40.+k.x*1.3),cos(a.x*36.+k.x*1.1))*f.z*.0012+k.zw;
+      s=m*k.y*f.z*f.w*1.02;gl_Position=vec4(p.x/r.x*2.-1.,1.-p.y/r.y*2.,0,1);gl_PointSize=s;if(m<.05||b<0.)gl_Position=vec4(2,2,2,1);
+      vec2 cell=vec2(mod(slot,${ACROSS}.),floor(slot/${ACROSS}.));t=(cell+clamp(q,.03,.97))*vec2(${CW}.,${CH}.)/2048.;
+      g=s/(f.z*f.w)*vec2(${(CW / BW / 2048).toFixed(5)},${(CH / BH / 2048).toFixed(5)});}`,
+      `uniform sampler2D i;varying vec2 t;varying vec2 g;varying float s;void main(){vec2 q=gl_PointCoord-.5;float e=smoothstep(.5,.5-1.1/max(s,2.),length(q));
+      gl_FragColor=vec4(min(texture2D(i,t+q*g).rgb*1.12+.03,1.),1)*e;}`, ['r', 'L', 'f', 'k', 'i', 'B']);
     buf = gl.createBuffer(); tintBuf = gl.createBuffer(); inBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, tintBuf); gl.bufferData(gl.ARRAY_BUFFER, tint, gl.STATIC_DRAW);
     gl.bindBuffer(gl.ARRAY_BUFFER, inBuf); gl.bufferData(gl.ARRAY_BUFFER, inside.points, gl.STATIC_DRAW);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, art); gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-    for (const side of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, side, gl.MIRRORED_REPEAT);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, art);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    for (const side of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, side, gl.CLAMP_TO_EDGE);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   };
   const attr = (loc, size, type, norm, stride, off) => { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, type, norm, stride, off); };
@@ -149,20 +197,23 @@ export function startBoy(calm, works) {
     // Kracht: bouwt op, barst los, en ebt weg als alles eruit is
     const force = calm ? 0 : smooth(clamp(p / .1)) * (1 - smooth(clamp((p - .56) / .14)));
     const rage = force * (.45 + .55 * smooth(clamp((p - .08) / .06)));
-    api.force = rage; api.kick *= .88 ** tick;
-    api.gaze += (smooth(clamp((p - .045) / .05)) * (1 - smooth(clamp((p - .58) / .1))) - api.gaze) * .16 * tick;
-    const wide = calm ? .3 : (clamp(.13 + .1 * Math.sin(t * .9)) + smooth(clamp((p - .07) / .05)) * (.95 + .12 * Math.sin(t * 9) * rage)) * smooth(clamp((age - 1.6) / 1.2));
+    api.kick *= .88 ** tick;
+    // Eerst haalt hij adem, dan klapt hij voorover en komt boven je hangen; elke golf duwt hem verder
+    const retch = rage * Math.max(0, Math.sin(t * 4.4)) ** 2, breath = smooth(clamp((p - .025) / .05)) * (1 - smooth(clamp((p - .085) / .05)));
+    const lean = calm ? 0 : smooth(clamp((p - .09) / .11)), pitch = -.2 * breath + lean * .4 + retch * .13 * lean, closer = lean * .2 - breath * .06 + retch * .05;
+    const rise = -lean * H * .07 - smooth(clamp((p - .2) / .36)) * H * .3 + breath * H * .02, side = lean * (W * .5 - (fx + fw * MOUTH[0])) * .62;
+    const wide = calm ? .3 : (clamp(.13 + .1 * Math.sin(t * .9)) + smooth(clamp((p - .07) / .05)) * (.95 + .22 * retch)) * smooth(clamp((age - 1.6) / 1.2));
     open += (wide - open) * .13 * tick;
-    const gone = smooth(clamp((p - .6) / .24)), eye = api.gaze;
+    const gone = smooth(clamp((p - .6) / .24));
     // Zijn hoofd trilt; iedere klap tegen het glas komt terug
-    const sh = (rage * 5.5 + api.kick * 9) * Math.min(1, fw / 900);
+    const sh = (rage * 6.5 + api.kick * 9) * Math.min(1, fw / 900);
     const jx = (Math.sin(t * 61) + Math.sin(t * 97 + 1)) * .5 * sh, jy = (Math.sin(t * 71 + 2) + Math.sin(t * 109)) * .5 * sh;
     api.shake = [jx, jy];
     mouse.tx += ((mouse.on ? (mouse.x / W - .5) : Math.sin(t * .3) * .12) - mouse.tx) * .05;
     mouse.ty += ((mouse.on ? (mouse.y / H - .5) : 0) - mouse.ty) * .05;
 
     // De kijker: volgt je muis met een staart. Laat je hem met rust, dan dwaalt hij zelf door hem heen
-    const idle = !mouse.on && now - mouse.seen > 2600, LR = Math.min(W, H) * (W < 860 ? .27 : .2);
+    const idle = !mouse.on && now - mouse.seen > 2600, LR = Math.min(W, H) * (W < 860 ? .3 : .23);
     const gx = idle ? api.mouth[0] + Math.sin(t * .43) * fw * .2 : mouse.x, gy = idle ? fy + fw * RATIO * (.52 + .27 * Math.sin(t * .31 + 1)) : mouse.y;
     mouse.power += (((mouse.on || idle) && age > 3.6 && !calm ? (idle ? .72 : 1) * (1 - smooth(clamp((p - .015) / .05))) : 0) - mouse.power) * .06 * tick;
     if (mouse.power < .02) for (let i = 0; i < TRAIL; i++) { trail[i * 3] = gx; trail[i * 3 + 1] = gy; }
@@ -177,12 +228,25 @@ export function startBoy(calm, works) {
       const k = (y * GX + x) * 2, a = Math.sin(x * .27 + t * .35) + Math.cos(y * .33 - t * .28 + x * .1) + Math.sin((x + y) * .16 + t * .2);
       flow[k] = Math.cos(a * 1.3) + .35; flow[k + 1] = Math.sin(a * 1.3) - .2;
     }
-    const mx = MOUTH[0], my = MOUTH[1] * RATIO, A = .036, B = .052, o2 = open * open, e2o = eye * eye;
+    const mx = MOUTH[0], my = MOUTH[1] * RATIO, A = .036, B = .052, o2 = open * open;
     const scale = Math.max(.72, fw / 1250) * dpr, jolt = rage * .012 * tick, drag = .82 ** tick, air = .985 ** tick;
-    const cx = api.mouth[0], cy = api.mouth[1] + fw * .012;
+    const px0 = fx + fw * mx, py0 = fy + fw * NECK, body = pitch || closer || rise;
+    // Buigen in de ruimte: wat boven zijn nek zit komt naar je toe, schouders blijven achter
+    let sx = 0, sy = 0, ss = 1;
+    const bow = (u, v, z) => {
+      const b = smooth(clamp((NECK + .02 - v) / .2)), a = pitch * b, c = Math.cos(a), n = Math.sin(a), y = v - NECK, d3 = (z - .3) * .15 * b;
+      ss = 1 / (1 - Math.min(.62, (d3 * c - y * n + closer) / .9 - d3 / .9 * (1 - Math.abs(lean))));
+      sx = px0 + (u - mx) * fw * ss + side; sy = py0 + (y * c + d3 * n) * fw * ss + rise;
+    };
+    bow(mx, my + .01, 1);
+    const cx = sx + jx, cy = sy + jy;
+    api.mouth = [cx, cy]; api.size = ss;
+    ripple += dt * (.9 + 2.2 * force);
+    const chaos = smooth(clamp((p - .06) / .3)), colour = calm ? 0 : smooth(clamp((p - .008) / .05)) * (1 - gone);
+    if (mouse.power > .02) turn(now, dt);
     for (let i = 0; i < N; i++) {
       const o = i * D, z = d[o + 2], q = d[o + 8], l = d[o + 7], j = i * V;
-      let X = d[o + 3], Y = d[o + 4], vx = d[o + 5], vy = d[o + 6], heat = d[o + 10], alpha, size = d[o + 11];
+      let X = d[o + 3], Y = d[o + 4], vx = d[o + 5], vy = d[o + 6], heat = d[o + 10], alpha, size = d[o + 11], paint = 0;
       if (z === DUST || z === NEAR) {
         // Ver weg drijft traag en klein, dichtbij glijdt groot en onscherp voorbij
         const n = z === NEAR, sp = n ? .02 + q * .035 : .004 + size * .009;
@@ -203,27 +267,28 @@ export function startBoy(calm, works) {
         size *= 1.5 + q; alpha = 1;
       } else {
         let u = d[o], v = d[o + 1], fade = 1;
-        if (z === LETTER) {
-          const e = EYES[i % 2], g = eye * (1 + rage * .07 * Math.sin(t * 13));
-          u = e[0] + (u - e[0]) * g; v = e[1] * RATIO + (v - e[1] * RATIO) * g; fade = eye;
-          size = W < 860 ? 1.6 : 1.22;
-        } else {
-          let dx = u - mx, dy = v - my;
-          const k2 = (dx / A) ** 2 + (dy / B) ** 2 + .02, s = Math.sqrt((k2 + o2) / k2), near = Math.exp(-k2 * .05);
-          u = mx + dx * (1 + (s - 1) * near); v = my + dy * (1 + (s - 1) * near);
-          if (dy > 0) v += .024 * open * smooth(clamp(dy / .05)) * Math.exp(-(dx * dx) / .005 - (dy * dy) / .012);   // kaak zakt
-          if (eye > .01 && dy < -.03 && dy > -.2) for (const e of EYES) {                                             // ogen springen open
-            dx = u - e[0]; dy = v - e[1] * RATIO;
-            const w2 = (dx / .049) ** 2 + (dy / .031) ** 2 + .02;
-            if (w2 < 1.1) fade = 1 - eye * .97;            // binnenin is het leeg, voor het woord
-            if (w2 < 14) { const g = 1 + (Math.sqrt((w2 + e2o) / w2) - 1) * Math.exp(-w2 * .22); u = e[0] + dx * g; v = e[1] * RATIO + dy * g; }
+        const dx = u - mx, dy = v - my;
+        const k2 = (dx / A) ** 2 + (dy / B) ** 2 + .02, s = Math.sqrt((k2 + o2) / k2), lip = Math.exp(-k2 * .05);
+        if (colour) {
+          // Golven van kleur, uit zijn mond door hem heen, steeds verstoorder
+          const a = (Math.sqrt(dx * dx + dy * dy) * 17 - ripple * 3.1 + Math.sin(v * 17 + t * 1.3) * (.3 + chaos * 1.5) + Math.sin(u * 23 - t * 1.9 + v * 9) * chaos * 1.6) / 6.283;
+          const n = Math.floor(a), f = 1 - Math.abs(a - n - .5) * (3.6 - chaos * 1.3);
+          if (f > 0) {
+            const g = smooth(Math.min(1, f * 1.5)) * colour;
+            paint = 2 + ((n % 5) + 5) % 5 * 2 + g * .98;
+            const push = g * (.004 + .016 * chaos * q); u += dx * push * 6; v += dy * push * 6;
+            size *= 1 + g * .35;
           }
-          v += Math.sin(t * .8) * .0012 * (1 - v / RATIO);
         }
-        const near = z === LETTER ? 1 : z;
+        u += dx * (s - 1) * lip; v += dy * (s - 1) * lip;
+        if (dy > 0) v += .024 * open * smooth(clamp(dy / .05)) * Math.exp(-(dx * dx) / .005 - (dy * dy) / .012);   // kaak zakt
+        v += Math.sin(t * .8) * .0012 * (1 - v / RATIO);
+        const near = z;
         const c = (clamp(v / RATIO * GY | 0, 0, GY - 1) * GX + clamp(u * GX | 0, 0, GX - 1)) * 2;
-        let x = fx + u * fw + mouse.tx * fw * (.01 + near * .034), y = fy + v * fw + mouse.ty * fw * (.005 + near * .02);
-        if (z !== LETTER) {
+        let x = fx + u * fw, y = fy + v * fw;
+        if (body) { bow(u, v, z); x = sx; y = sy; size *= ss; }
+        x += mouse.tx * fw * (.01 + near * .034); y += mouse.ty * fw * (.005 + near * .02);
+        {
           const f = (1.4 + 3.4 * q * q) * (1.5 - near); x += flow[c] * f; y += flow[c + 1] * f;
           if (q > .87) {                              // een deel laat steeds los en stroomt met de rest mee
             const r = (t * (.1 + (q - .87) * .5) + q * 91) % 1, far = r * r * fw * (.05 + (q - .87) * .9);
@@ -231,17 +296,17 @@ export function startBoy(calm, works) {
           }
         }
         x += jx * (.35 + near); y += jy * (.35 + near);
-        if (rage) { const b = rage * (.7 + q * q * 4); x += Math.sin(t * (47 + q * 60) + q * 400) * b * (z === LETTER ? .12 : 1); y += Math.cos(t * (53 + q * 50) + q * 700) * b * (z === LETTER ? .12 : 1); }
+        if (rage) { const b = rage * (.7 + q * q * 4); x += Math.sin(t * (47 + q * 60) + q * 400) * b; y += Math.cos(t * (53 + q * 50) + q * 700) * b; }
         if (gone) { const g = clamp(gone * 1.7 - q * .7); x += (x - cx) * g * .8 + Math.sin(q * 60 + g * 4) * g * 90; y += g * g * H * (.6 + q); }
         const come = calm ? 1 : clamp((age - .5 - q * 1.1) / 1.7), k = .002 + .075 * come * come;
         vx += (x - X) * k * tick; vy += (y - Y) * k * tick;
         if (come < 1) { const rx = X - W / 2, ry = Y - H / 2; vx += -ry * .0016 * (1 - come); vy += rx * .0016 * (1 - come); }
-        if (rage > .05 && z !== LETTER) {
+        if (rage > .05) {
           const luck = Math.random();
           if (luck < jolt * .55 && p > .09) {         // uit zijn mond, in kleur
             const a = -.35 + Math.random() * 3.84, s = (9 + Math.random() * 30) * rage * (W < 860 ? .6 : 1);
             X = cx + (Math.random() - .5) * fw * .05 * open; Y = cy + (Math.random() - .3) * fw * .06 * open;
-            vx = Math.cos(a) * s * 1.25; vy = Math.sin(a) * s * .75 - 5; d[o + 9] = .7 + Math.random() * 1.5; heat = 1;
+            vx = Math.cos(a) * s * 1.25; vy = Math.sin(a) * s * .9 - 2; d[o + 9] = .7 + Math.random() * 1.5; heat = 1;
           } else if (luck > 1 - jolt * .13) {          // of los uit zijn gezicht geschud
             const a = Math.random() * 6.283, s = (6 + Math.random() * 20) * rage;
             vx += Math.cos(a) * s; vy += Math.sin(a) * s; d[o + 9] = .25 + Math.random() * .7;
@@ -249,19 +314,19 @@ export function startBoy(calm, works) {
         }
         vx *= drag; vy *= drag; X += vx * tick; Y += vy * tick;
         heat = Math.max(0, heat - .02 * tick);
-        alpha = (z === LETTER ? 1 : .26 + l * .5 + near * .24) * fade * (1 - gone * .8);
+        alpha = (.26 + l * .5 + near * .24) * fade * (1 - gone * .8);
       }
       d[o + 3] = X; d[o + 4] = Y; d[o + 5] = vx; d[o + 6] = vy; d[o + 10] = heat;
-      data[j] = X; data[j + 1] = Y; data[j + 2] = Math.max(1, size * 1.55 * scale); data[j + 3] = alpha; data[j + 4] = heat; data[j + 5] = heat > .4 ? 0 : 1;
+      data[j] = X; data[j + 1] = Y; data[j + 2] = Math.max(1, size * 1.55 * scale); data[j + 3] = alpha; data[j + 4] = heat > .05 ? heat : paint; data[j + 5] = heat > .4 ? 0 : 1;
     }
 
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     if (mouse.power > .02) {
-      gl.useProgram(P2.p); gl.uniform2f(P2.r, W, H); gl.uniform3fv(P2.L, trail); gl.uniform4f(P2.f, fx + mouse.tx * fw * .02, fy + mouse.ty * fw * .01, fw, dpr);
+      gl.useProgram(P2.p); gl.uniform2f(P2.r, W, H); gl.uniform3fv(P2.L, trail); gl.uniform4f(P2.f, fx + mouse.tx * fw * .02, fy + mouse.ty * fw * .01, fw, dpr); gl.uniform1fv(P2.B, wall.value);
       gl.uniform4f(P2.k, t, inside.step, jx, jy); gl.bindBuffer(gl.ARRAY_BUFFER, inBuf); attr(P2.a('a'), 3, gl.FLOAT, false, 0, 0);
       gl.drawArrays(gl.POINTS, 0, inside.n);
     }
-    gl.useProgram(P1.p); gl.uniform2f(P1.r, W, H); gl.uniform3fv(P1.L, trail);
+    gl.useProgram(P1.p); gl.uniform2f(P1.r, W, H); gl.uniform3fv(P1.L, trail); gl.uniform3fv(P1.w, waves);
     gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
     attr(P1.a('a'), 4, gl.FLOAT, false, V * 4, 0); attr(P1.a('b'), 2, gl.FLOAT, false, V * 4, 16);
     gl.bindBuffer(gl.ARRAY_BUFFER, tintBuf); attr(P1.a('c'), 3, gl.UNSIGNED_BYTE, true, 4, 0);
@@ -271,8 +336,9 @@ export function startBoy(calm, works) {
   const wake = () => { if (!running && N && P1) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
 
   layout();
-  if (gl) Promise.all([image(PHOTO), image(MASK), weave(), document.fonts.load('900 100px Satoshi').catch(() => {})]).then(([a, b, art]) => {
-    sample(a, b, art); setup(art); born = performance.now(); wake();
+  const list = sources();
+  if (gl) Promise.all([image(PHOTO), image(MASK), weave(list)]).then(([a, b, art]) => {
+    sample(a, b, art); setup(art); born = performance.now(); wake(); weaveRest(art, list);
   });
   addEventListener('scroll', wake, { passive: true });
   addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = 1; mouse.seen = performance.now(); }, { passive: true });

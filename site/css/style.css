@@ -42,9 +42,11 @@ ul { list-style: none; padding: 0; }
 .at-intro .bar .mark { visibility: hidden; }
 
 /* Voorpagina */
-.intro { height: 560vh; background: var(--night); color: var(--grain); }
+.intro { height: 640vh; background: var(--night); color: var(--grain); }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .stage h1 { position: absolute; left: var(--edge); top: 13px; font-weight: 900; font-size: clamp(55px, 8.2vw, 233px); letter-spacing: -.055em; line-height: .9; margin-left: -.05em; }
+.stage h1 span { display: inline-block; padding: 0 .06em .24em 0; margin: 0 -.06em -.24em 0; background-size: 340%; background-position: 40% 45%; -webkit-background-clip: text; background-clip: text; transition: color .18s; will-change: transform; }
+.stage h1 .sick { color: transparent; }
 .intro-note { position: absolute; left: var(--edge); bottom: 21px; max-width: 21em; color: color-mix(in srgb, var(--grain) 72%, transparent); }
 .boy, .spill { position: absolute; inset: 0; width: 100%; height: 100%; }
 .spill { position: fixed; z-index: 5; pointer-events: none; }

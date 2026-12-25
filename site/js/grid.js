@@ -4,12 +4,12 @@ import { el, workUrl } from './content.js';
 
 const LOOP_FROM = 10;                              // minder series dan dit: gewoon één keer laten zien
 const UNITS = 8;                                   // een groep vult 4x2 vakken (telefoon 2x4)
-// Welk vak van de groep is anders? [plek, soort]. null = acht gelijke blokken.
-const RHYTHM = [[3, 'tall'], [1, 'wide'], null, [0, 'tall'], [4, 'wide'], null, [2, 'tall'], [0, 'wide']];
-const ratio = w => w.images[0].w / w.images[0].h;
+const PLACES = [1, 3, 0, 5, 2, 4];                 // waar in de groep het dubbele blok komt
+// Alleen werk met "double" in works.json krijgt een dubbel blok: dat getal is het beeld dat er qua vorm in past
+const shapeOf = w => w.images[w.double - 1].w > w.images[w.double - 1].h ? 'wide' : 'tall';
 
 const cell = (w, shape) => {
-  const n = w.images.length, big = shape === 'wide' ? '.jpg' : '-s.jpg';
+  const n = w.images.length, start = shape ? w.double - 1 : 0, big = shape === 'wide' ? '.jpg' : '-s.jpg';
   const frame = el('div', { className: 'frame' }), sheets = [];
   const num = el('span', { textContent: w.year });
   const a = el('a', { className: `cell ${shape}${n > 1 ? ' pile' : ' alone'}`, href: workUrl(w) }, frame,
@@ -27,14 +27,14 @@ const cell = (w, shape) => {
     }
     num.textContent = touched && n > 1 ? `${k + 1} / ${n}` : w.year;
   };
-  lay(0);
+  lay(start);
   a.next = () => lay((top + 1) % n, true);
-  a.rest = () => { top = -1; lay(0); };
+  a.rest = () => { top = -1; lay(start); };
   a.onpointermove = e => {
     if (e.pointerType !== 'mouse') return;
     const r = a.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     if (n > 1) lay(Math.min(n - 1, Math.max(0, Math.floor(x * n))), true);
-    else sheets[0].style.transformOrigin = `${x * 100}% ${y * 100}%`;
+    else sheets[start].style.transformOrigin = `${x * 100}% ${y * 100}%`;
   };
   a.onpointerenter = e => { if (e.pointerType === 'mouse') for (let j = 0; j < n; j++) sheet(j).style.zIndex ||= 0; };
   a.onpointerleave = a.rest;
@@ -52,20 +52,14 @@ export function makeGrid(host) {
   const middle = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) lit.add(e.target); else if (lit.delete(e.target)) e.target.rest(); }), { rootMargin: '-30% 0px -30% 0px', threshold: .6 });
   if (touch && !matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => lit.forEach(c => c.classList.contains('pile') && c.next()), 1400);
 
-  // Kies voor het afwijkende blok een werk dat er echt in past; past er niets, dan blijft alles gelijk
   const compose = () => {
     const take = k => loops() ? list[(cursor + k) % list.length] : list[cursor + k];
-    const beat = RHYTHM[groups.length % RHYTHM.length];
-    const seven = Array.from({ length: UNITS - 1 }, (_, k) => take(k)).filter(Boolean);
-    if (beat && seven.length === UNITS - 1) {
-      const [place, shape] = beat, fits = seven.filter(w => shape === 'wide' ? ratio(w) > 1.4 : ratio(w) < .8);
-      if (fits.length) {
-        const star = fits.sort((a, b) => shape === 'wide' ? ratio(b) - ratio(a) : ratio(a) - ratio(b))[groups.length % fits.length];
-        const rest = seven.filter(w => w !== star);
-        rest.splice(place, 0, star);
-        cursor += UNITS - 1;
-        return rest.map(w => [w, w === star ? shape : '']);
-      }
+    const seven = Array.from({ length: UNITS - 1 }, (_, k) => take(k)).filter(Boolean), stars = seven.filter(w => w.double);
+    if (stars.length && seven.length === UNITS - 1) {
+      const star = stars[groups.length % stars.length], rest = seven.filter(w => w !== star);
+      rest.splice(PLACES[groups.length % PLACES.length], 0, star);
+      cursor += UNITS - 1;
+      return rest.map(w => [w, w === star ? shapeOf(w) : '']);
     }
     const all = Array.from({ length: UNITS }, (_, k) => take(k)).filter(Boolean);
     cursor += UNITS;
