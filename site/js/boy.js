@@ -20,7 +20,7 @@ export function startBoy(calm) {
     canvas.width = W * dpr; canvas.height = H * dpr;
     const phone = W < 860;
     // Desktop: het gezicht staat op de gulden snede van de breedte
-    fw = phone ? Math.min(W * 2.15, H * 1.15) : Math.min(H * 1.36, W * 1.02);
+    fw = phone ? Math.min(W * 2.15, (H - 97 - W * .23) / RATIO) : Math.min(H * 1.36, W * 1.02);
     fx = (phone ? W * .5 : W * .618) - fw * MOUTH[0];
     fy = H - fw * RATIO + (phone ? 0 : H * .02);
     api.mouth = [fx + fw * MOUTH[0], fy + fw * RATIO * MOUTH[1]];

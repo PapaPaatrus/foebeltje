@@ -35,6 +35,8 @@ items.each do |name|
   end.compact
   next FileUtils.rm_rf("#{SITE}/art/#{slug}") if images.empty?
   work = { 'slug' => slug, 'title' => title, 'year' => year, 'kind' => kind, 'text' => '', 'images' => images }
+  o, = Open3.capture2('osascript', '-l', 'JavaScript', "#{ROOT}/tools/color.js", "#{SITE}/#{images[0]['src']}-s.jpg")
+  work['color'] = o.split.map(&:to_i) if o.split.size == 3
   if (t = files.find { |f| f =~ /\.txt\z/i }) then work['text'] = File.read(t, encoding: 'bom|utf-8').strip end
   if (m = files.find { |f| f =~ /\.mp3\z/i })
     FileUtils.cp(m, "#{SITE}/art/#{slug}/audio.mp3"); work['audio'] = "art/#{slug}/audio.mp3"
@@ -43,7 +45,7 @@ items.each do |name|
 end
 abort 'Niets nieuws gevonden in "nieuw werk".' if added.empty?
 FileUtils.cp(DATA, "#{DATA}.vorige")
-File.write(DATA, JSON.pretty_generate(added.map(&:first) + works))
+File.write(DATA, "[\n" + (added.map(&:first) + works).map { |w| '  ' + JSON.generate(w) }.join(",\n") + "\n]\n")
 FileUtils.mkdir_p("#{INBOX}/verwerkt")
 added.each do |w, path|
   to = "#{INBOX}/verwerkt/#{File.basename(path)}"
