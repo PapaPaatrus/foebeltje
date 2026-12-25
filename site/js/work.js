@@ -41,6 +41,7 @@ const side = el('div', { className: 'side' }, el('h1', { className: 'title', tex
   el('div', { className: 'meta' }, kindName(site, w.kind), el('span', { textContent: w.year })));
 if (w.audio) side.append(el('audio', { src: w.audio, controls: true }));
 if (w.text) side.append(el('div', { className: 'words', textContent: w.text }));
+if (w.link) side.append(el('a', { className: 'watch', href: w.link[1], target: '_blank', rel: 'noopener', textContent: `${w.link[0]} ↗` }));
 side.append(el('nav', { className: 'turn' }, turn(at(-1), 'Previous'), turn(at(1), 'Next')));
 document.querySelector('main').append(el('div', { className: 'split' }, side, plates));
 addEventListener('keydown', e => {

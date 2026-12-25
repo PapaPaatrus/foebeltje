@@ -7,16 +7,18 @@
 ## Naamgeving
 - Los werk: `Titel_2026.jpg`
 - Reeks: een map `Titel_2026` met de beelden erin (`1.jpg`, `2.jpg`…). Het tweede beeld verschijnt als je over het werk gaat
-- Soort erachter mag: `Titel_2026_painting.jpg`. Soorten: drawing, painting, collage, digital, landscape, photo, rap, poetry, concept.
+- Soort erachter mag: `Titel_2026_painting.jpg`. Soorten: drawing, painting, collage, digital, landscape, film, photo, rap, poetry, concept.
 - In een map mag ook een `.txt` (tekst bij het werk) en een `.mp3`. Er moet altijd minstens één beeld bij.
 
 ## Aanpassen
 - `site/content/works.json`: titels, jaartallen, teksten. `color` bepaalt de plek in de kleurvolgorde en wordt vanzelf berekend. Weghalen zonder te wissen: zet `"hidden": true,` bij het werk.
 - `site/content/site.json`: teksten van About, e-mail en Instagram (leeg = niet zichtbaar).
 - `site/css/style.css`: bovenaan staan de kleuren, lijnen en maten.
-- `site/js/grid.js`: het raster van vier blokken breed, de stapels en het oneindig scrollen. Een werk krijgt alleen een dubbel blok als er `"double": 1` bij staat in `works.json`; het getal is het beeld uit de stapel dat breed of hoog genoeg is.
+- `site/js/grid.js`: het raster van vier blokken breed, de stapels. Een werk krijgt alleen een dubbel blok als er `"double": 1` bij staat in `works.json`; het getal is het beeld uit de stapel dat breed of hoog genoeg is.
 - `site/js/boy.js`: de jongen van korrels: de stroming, de kunst in hem, de kleurgolven en het vooroverbuigen.
 - `site/js/spill.js`: het overgeven, het schilderij dat het logo eraf tikt, en het vloeien naar het raster.
+- `site/js/dragon.js`: de draak en de geschreven letters. `site/js/end.js`: de onderpagina: eten, poepen, krassen, en wat er bij de vijf staartpunten staat.
+- Link bij een werk (bijvoorbeeld een film): `"link": ["Watch the film", "https://..."]` in `works.json`.
 
 Online hoort alleen de map `site`. De rest van deze map blijft op je eigen Mac.
 
@@ -25,6 +27,7 @@ Online hoort alleen de map `site`. De rest van deze map blijft op je eigen Mac.
 - `versies/versie-2/`: de tweede, met 209 losse werken.
 - `versies/versie-3/`: de derde, met BABY in zijn ogen.
 - `versies/versie-4/`: de vierde, met de reus en de bakstenen muur vol kunst.
+- `versies/versie-5/` en `versies/versie-6/`: de rustige kleurbal en de snelle versie.
 - In GitHub Desktop, onder **Current Branch**: `main` is wat online staat, de andere takken zijn de bewaarde versies.
 
 ## Series

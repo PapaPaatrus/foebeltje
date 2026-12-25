@@ -2,7 +2,6 @@
 // Elk blok is een stapel: beweeg opzij en je bladert door de beelden die bij elkaar horen.
 import { el, workUrl, small, large } from './content.js';
 
-const LOOP_FROM = 10;                              // minder series dan dit: gewoon één keer laten zien
 const UNITS = 8;                                   // een groep vult 4x2 vakken (telefoon 2x4)
 const PLACES = [1, 3, 0, 5, 2, 4];                 // waar in de groep het dubbele blok komt
 // Alleen werk met "double" in works.json krijgt een dubbel blok: dat getal is het beeld dat er qua vorm in past
@@ -53,7 +52,6 @@ const cell = (w, shape) => {
 
 export function makeGrid(host) {
   let list = [], groups = [], rows = [], cursor = 0;
-  const loops = () => list.length >= LOOP_FROM;
   const cols = () => innerWidth > 860 ? 4 : 2;
   const height = () => host.clientWidth / cols() * 1.236 * UNITS / cols();
   const near = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? (fill(e.target), [...e.target.children].forEach(c => c.wake(2))) : rows.indexOf(e.target) > 1 && empty(e.target)), { rootMargin: '1200px 0px' });
@@ -63,7 +61,7 @@ export function makeGrid(host) {
   if (touch && !matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => lit.forEach(c => c.classList.contains('pile') && c.next()), 1400);
 
   const compose = () => {
-    const take = k => loops() ? list[(cursor + k) % list.length] : list[cursor + k];
+    const take = k => list[cursor + k];
     const seven = Array.from({ length: UNITS - 1 }, (_, k) => take(k)).filter(Boolean), stars = seven.filter(w => w.double);
     if (stars.length && seven.length === UNITS - 1) {
       const star = stars[groups.length % stars.length], rest = seven.filter(w => w !== star);
@@ -83,7 +81,7 @@ export function makeGrid(host) {
   const empty = row => { row.querySelectorAll('.cell').forEach(c => { middle.unobserve(c); lit.delete(c); }); row.replaceChildren(); };
   const grow = until => {
     const h = height();
-    while ((loops() || cursor < list.length) && rows.length * h < until) {
+    while (cursor < list.length && rows.length * h < until) {
       groups.push(compose());
       const row = el('div', { className: 'group' });
       if (groups.at(-1).length < UNITS - 1) row.classList.add('short');
@@ -99,7 +97,7 @@ export function makeGrid(host) {
   addEventListener('scroll', () => grow(scrollY - host.offsetTop + innerHeight * 5), { passive: true });
   return {
     show(works) { list = works; render(); },
-    grow, loops,
+    grow,
     first: () => rows.slice(0, 2).flatMap(r => [...r.querySelectorAll('.cell')]),
   };
 }

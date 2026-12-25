@@ -1,18 +1,18 @@
-import { load, el, kindName, contactLinks, orders } from './content.js';
+import { load, el, kindName, orders } from './content.js';
 import { makeGrid } from './grid.js';
 import { startBoy } from './boy.js';
 import { startSpill } from './spill.js';
+import { startEnd } from './end.js';
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const boy = startBoy(calm);                        // eerst de jongen, die is klein en staat er meteen
 const { works, site } = await load(true);
-const host = document.querySelector('.grid'), bar = document.querySelector('.bar'), foot = document.querySelector('.foot');
+const host = document.querySelector('.grid'), bar = document.querySelector('.bar');
 const grid = makeGrid(host);
 const workTop = () => host.offsetTop - bar.offsetHeight;
 const kinds = Object.keys(site.kinds).filter(k => works.some(w => w.kind === k));
 const years = works.map(w => +w.year);
 document.querySelector('.intro-note').textContent = `${kinds.map(k => kindName(site, k)).join(', ')}. ${Math.min(...years)}–${Math.max(...years)}`;
-foot.append(el('a', { href: 'about.html', textContent: 'About' }), ...contactLinks(site));
 
 // Keuzes blijven staan als je terugkomt van een werk
 const state = { kind: 'all', order: 'Colour', ...JSON.parse(sessionStorage.getItem('state') || '{}') };
@@ -20,7 +20,6 @@ let spill = null, boyReady = false;
 const show = () => {
   const list = orders[state.order](works.filter(w => state.kind === 'all' || w.kind === state.kind));
   grid.show(list);
-  foot.hidden = grid.loops();
   sessionStorage.setItem('state', JSON.stringify(state));
   sessionStorage.setItem('order', JSON.stringify(list.map(w => w.slug)));
   if (boyReady) { grid.first().forEach(c => c.wake(1)); spill?.tiles(grid.first()); }
@@ -37,13 +36,14 @@ const group = (box, key, options) => options.forEach(([value, name, count]) => {
   box.append(b);
 });
 const toWork = () => scrollTo({ top: workTop() + 1, behavior: 'instant' });
+const pick = kind => document.querySelectorAll('.filters button')[['all', ...kinds].indexOf(kind)].click();      // via de staartpunten onderaan
 group(document.querySelector('.filters'), 'kind', [['all', 'All', works.length], ...kinds.map(k => [k, kindName(site, k), works.filter(w => w.kind === k).length])]);
 group(document.querySelector('.order'), 'order', Object.keys(orders).map(o => [o, o]));
 show();
 
 
 
-const onScroll = () => document.body.classList.toggle('at-intro', scrollY < workTop() - 1);
+const onScroll = () => document.body.classList.toggle('at-intro', scrollY < workTop() - 1 || host.getBoundingClientRect().bottom < bar.offsetHeight);
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', () => { onScroll(); });
 
@@ -53,6 +53,8 @@ boy.ready.then(() => {
   grid.first().forEach(c => c.wake(1));
   if (!calm) spill = startSpill(grid.first(), workTop, boy);
 });
+
+startEnd({ host, bar, site, kinds, pick, calm });
 
 // Terugkomen waar je was
 history.scrollRestoration = 'manual';

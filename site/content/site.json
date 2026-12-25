@@ -7,6 +7,7 @@
     "landscape": "Landscape",
     "rap": "Rap",
     "poetry": "Poetry",
+    "film": "Film",
     "photo": "Photo",
     "concept": "Concept"
   },
@@ -27,5 +28,6 @@
       ["Concepts", ".ai"]
     ]
   },
+  "business": { "name": "Foebeltje", "kvk": "96591439", "place": "Delft, The Netherlands" },
   "contact": { "email": "foebeltje@hotmail.com", "instagram": "foebeltje", "linkedin": "menno-poorthuis-7aa8b1232" }
 }
