@@ -1,0 +1,10 @@
+# Alles blijft thuis, behalve wat hieronder met ! staat
+/*
+!/.gitignore
+!/.github/
+!/site/
+!/tools/
+!/LEESMIJ.md
+!/*.command
+.DS_Store
+*.vorige

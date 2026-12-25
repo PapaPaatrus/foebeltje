@@ -1,0 +1,508 @@
+[
+  {
+    "slug": "16-july",
+    "title": "16 July",
+    "year": "2025",
+    "kind": "drawing",
+    "text": "",
+    "images": [
+      {
+        "src": "art/16-july/1",
+        "w": 1266,
+        "h": 870
+      },
+      {
+        "src": "art/16-july/2",
+        "w": 1323,
+        "h": 878
+      },
+      {
+        "src": "art/16-july/3",
+        "w": 1334,
+        "h": 855
+      },
+      {
+        "src": "art/16-july/4",
+        "w": 1256,
+        "h": 878
+      },
+      {
+        "src": "art/16-july/5",
+        "w": 1250,
+        "h": 878
+      },
+      {
+        "src": "art/16-july/6",
+        "w": 682,
+        "h": 1028
+      },
+      {
+        "src": "art/16-july/7",
+        "w": 1239,
+        "h": 878
+      }
+    ]
+  },
+  {
+    "slug": "ordered-collage-1",
+    "title": "Ordered collage No.1",
+    "year": "2025",
+    "kind": "painting",
+    "text": "",
+    "images": [
+      {
+        "src": "art/ordered-collage-1/1",
+        "w": 1479,
+        "h": 1019
+      },
+      {
+        "src": "art/ordered-collage-1/2",
+        "w": 1479,
+        "h": 1019
+      },
+      {
+        "src": "art/ordered-collage-1/3",
+        "w": 1480,
+        "h": 1019
+      },
+      {
+        "src": "art/ordered-collage-1/4",
+        "w": 1480,
+        "h": 1019
+      }
+    ]
+  },
+  {
+    "slug": "tussenwervelschijfjes",
+    "title": "Tussenwervelschijfjes",
+    "year": "2025",
+    "kind": "digital",
+    "text": "",
+    "images": [
+      {
+        "src": "art/tussenwervelschijfjes/1",
+        "w": 1420,
+        "h": 2000
+      }
+    ]
+  },
+  {
+    "slug": "disney",
+    "title": "Disney",
+    "year": "2025",
+    "kind": "drawing",
+    "text": "",
+    "images": [
+      {
+        "src": "art/disney/1",
+        "w": 1385,
+        "h": 2000
+      },
+      {
+        "src": "art/disney/2",
+        "w": 1392,
+        "h": 2000
+      }
+    ]
+  },
+  {
+    "slug": "birthday-paintings",
+    "title": "Birthday paintings",
+    "year": "2024",
+    "kind": "painting",
+    "text": "",
+    "images": [
+      {
+        "src": "art/birthday-paintings/1",
+        "w": 2000,
+        "h": 1332
+      },
+      {
+        "src": "art/birthday-paintings/2",
+        "w": 2000,
+        "h": 1490
+      },
+      {
+        "src": "art/birthday-paintings/3",
+        "w": 2000,
+        "h": 1618
+      },
+      {
+        "src": "art/birthday-paintings/4",
+        "w": 2000,
+        "h": 1533
+      },
+      {
+        "src": "art/birthday-paintings/5",
+        "w": 2000,
+        "h": 1575
+      },
+      {
+        "src": "art/birthday-paintings/6",
+        "w": 2000,
+        "h": 1586
+      },
+      {
+        "src": "art/birthday-paintings/7",
+        "w": 2000,
+        "h": 1529
+      }
+    ]
+  },
+  {
+    "slug": "15-august",
+    "title": "15 August",
+    "year": "2025",
+    "kind": "drawing",
+    "text": "",
+    "images": [
+      {
+        "src": "art/15-august/1",
+        "w": 2000,
+        "h": 1429
+      },
+      {
+        "src": "art/15-august/2",
+        "w": 2000,
+        "h": 1429
+      },
+      {
+        "src": "art/15-august/3",
+        "w": 2000,
+        "h": 1429
+      },
+      {
+        "src": "art/15-august/4",
+        "w": 2000,
+        "h": 1429
+      }
+    ]
+  },
+  {
+    "slug": "fietsen",
+    "title": "Fietsen",
+    "year": "2025",
+    "kind": "collage",
+    "text": "",
+    "images": [
+      {
+        "src": "art/fietsen/1",
+        "w": 1139,
+        "h": 1526
+      },
+      {
+        "src": "art/fietsen/2",
+        "w": 1139,
+        "h": 1526
+      }
+    ]
+  },
+  {
+    "slug": "canvas-2020-1",
+    "title": "Canvas No.1",
+    "year": "2020",
+    "kind": "painting",
+    "text": "",
+    "images": [
+      {
+        "src": "art/canvas-2020-1/1",
+        "w": 797,
+        "h": 826
+      }
+    ]
+  },
+  {
+    "slug": "oki",
+    "title": "Oki",
+    "year": "2025",
+    "kind": "drawing",
+    "text": "",
+    "images": [
+      {
+        "src": "art/oki/1",
+        "w": 1582,
+        "h": 1606
+      },
+      {
+        "src": "art/oki/2",
+        "w": 1582,
+        "h": 1606
+      }
+    ]
+  },
+  {
+    "slug": "ordered-collage-2",
+    "title": "Ordered collage No.2",
+    "year": "2025",
+    "kind": "painting",
+    "text": "",
+    "images": [
+      {
+        "src": "art/ordered-collage-2/1",
+        "w": 777,
+        "h": 1019
+      },
+      {
+        "src": "art/ordered-collage-2/2",
+        "w": 592,
+        "h": 958
+      }
+    ]
+  },
+  {
+    "slug": "avrotros",
+    "title": "AVROTROS",
+    "year": "2025",
+    "kind": "collage",
+    "text": "",
+    "images": [
+      {
+        "src": "art/avrotros/1",
+        "w": 1263,
+        "h": 901
+      },
+      {
+        "src": "art/avrotros/2",
+        "w": 1262,
+        "h": 901
+      },
+      {
+        "src": "art/avrotros/3",
+        "w": 1263,
+        "h": 901
+      }
+    ]
+  },
+  {
+    "slug": "time-prison",
+    "title": "Time prison",
+    "year": "2025",
+    "kind": "drawing",
+    "text": "",
+    "images": [
+      {
+        "src": "art/time-prison/1",
+        "w": 1374,
+        "h": 2000
+      },
+      {
+        "src": "art/time-prison/2",
+        "w": 1500,
+        "h": 2000
+      }
+    ]
+  },
+  {
+    "slug": "hoofden",
+    "title": "Hoofden",
+    "year": "2025",
+    "kind": "digital",
+    "text": "",
+    "images": [
+      {
+        "src": "art/hoofden/1",
+        "w": 769,
+        "h": 855
+      },
+      {
+        "src": "art/hoofden/2",
+        "w": 905,
+        "h": 780
+      }
+    ]
+  },
+  {
+    "slug": "four-phases",
+    "title": "Four phases",
+    "year": "2025",
+    "kind": "painting",
+    "text": "",
+    "images": [
+      {
+        "src": "art/four-phases/1",
+        "w": 1500,
+        "h": 2000
+      },
+      {
+        "src": "art/four-phases/2",
+        "w": 1500,
+        "h": 2000
+      },
+      {
+        "src": "art/four-phases/3",
+        "w": 1500,
+        "h": 2000
+      },
+      {
+        "src": "art/four-phases/4",
+        "w": 2000,
+        "h": 816
+      }
+    ]
+  },
+  {
+    "slug": "bomen",
+    "title": "Bomen",
+    "year": "2025",
+    "kind": "landscape",
+    "text": "",
+    "images": [
+      {
+        "src": "art/bomen/1",
+        "w": 1187,
+        "h": 1526
+      }
+    ]
+  },
+  {
+    "slug": "untitled-blue",
+    "title": "Untitled, blue",
+    "year": "2025",
+    "kind": "digital",
+    "text": "",
+    "images": [
+      {
+        "src": "art/untitled-blue/1",
+        "w": 2000,
+        "h": 1176
+      }
+    ]
+  },
+  {
+    "slug": "moki",
+    "title": "Moki",
+    "year": "2025",
+    "kind": "drawing",
+    "text": "",
+    "images": [
+      {
+        "src": "art/moki/1",
+        "w": 1582,
+        "h": 1606
+      }
+    ]
+  },
+  {
+    "slug": "canvas-2020-4",
+    "title": "Canvas No.2",
+    "year": "2020",
+    "kind": "painting",
+    "text": "",
+    "images": [
+      {
+        "src": "art/canvas-2020-4/1",
+        "w": 854,
+        "h": 859
+      }
+    ]
+  },
+  {
+    "slug": "june",
+    "title": "26 June",
+    "year": "2025",
+    "kind": "drawing",
+    "text": "",
+    "images": [
+      {
+        "src": "art/june/1",
+        "w": 1356,
+        "h": 2000
+      }
+    ]
+  },
+  {
+    "slug": "ondersteboven",
+    "title": "Ondersteboven",
+    "year": "2025",
+    "kind": "collage",
+    "text": "",
+    "images": [
+      {
+        "src": "art/ondersteboven/1",
+        "w": 1582,
+        "h": 1526
+      },
+      {
+        "src": "art/ondersteboven/2",
+        "w": 1582,
+        "h": 1526
+      }
+    ]
+  },
+  {
+    "slug": "september-1",
+    "title": "September No.1",
+    "year": "2025",
+    "kind": "drawing",
+    "text": "",
+    "images": [
+      {
+        "src": "art/september-1/1",
+        "w": 1582,
+        "h": 1606
+      },
+      {
+        "src": "art/september-1/2",
+        "w": 1582,
+        "h": 1606
+      },
+      {
+        "src": "art/september-1/3",
+        "w": 1582,
+        "h": 1606
+      }
+    ]
+  },
+  {
+    "slug": "12-august",
+    "title": "12 August",
+    "year": "2025",
+    "kind": "drawing",
+    "text": "",
+    "images": [
+      {
+        "src": "art/12-august/1",
+        "w": 1197,
+        "h": 863
+      },
+      {
+        "src": "art/12-august/2",
+        "w": 1218,
+        "h": 885
+      },
+      {
+        "src": "art/12-august/3",
+        "w": 1239,
+        "h": 885
+      }
+    ]
+  },
+  {
+    "slug": "ordered-collage-3",
+    "title": "Ordered collage No.3",
+    "year": "2025",
+    "kind": "painting",
+    "text": "",
+    "images": [
+      {
+        "src": "art/ordered-collage-3/1",
+        "w": 1332,
+        "h": 999
+      }
+    ]
+  },
+  {
+    "slug": "triptych",
+    "title": "Triptych",
+    "year": "2020",
+    "kind": "painting",
+    "text": "",
+    "images": [
+      {
+        "src": "art/triptych/1",
+        "w": 1056,
+        "h": 999
+      }
+    ]
+  }
+]

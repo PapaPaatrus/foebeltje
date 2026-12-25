@@ -1,0 +1,30 @@
+{
+  "kinds": {
+    "drawing": "Drawing",
+    "painting": "Painting",
+    "collage": "Collage",
+    "digital": "Digital",
+    "landscape": "Landscape",
+    "rap": "Rap",
+    "poetry": "Poetry",
+    "concept": "Concept"
+  },
+  "about": {
+    "lead": "Experience first. Understanding may follow, or not.",
+    "text": [
+      "Foebeltje is the work of Menno Poorthuis, who graduated in landscape architecture. The drawings, paintings and collages here come from the hands and from the place where they were made: a sketchbook, a lawn, an earlier layer.",
+      "The next thing usually starts before the last one is finished. It belongs to no group. It is allowed to be complex, and it is fine if reason doesn't get it.",
+      "The maker is not the middle of it. More of an antenna, for whatever wants to be made."
+    ],
+    "formats": [
+      ["Rap", ".mp3"],
+      ["Art", ".jpg"],
+      ["Landscape", ".png"],
+      ["Poetry", ".doc"],
+      ["Concepts", ".ai"]
+    ],
+    "teachersIntro": "For my teachers",
+    "teachers": ["Ram Dass", "Marion Roesink", "Thich Nhat Hanh"]
+  },
+  "contact": { "email": "foebeltje@hotmail.com", "instagram": "foebeltje" }
+}
