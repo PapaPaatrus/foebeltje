@@ -42,7 +42,7 @@ ul { list-style: none; padding: 0; }
 .at-intro .bar .mark { visibility: hidden; }
 
 /* Voorpagina */
-.intro { height: 640vh; background: var(--night); color: var(--grain); }
+.intro { height: 580vh; background: var(--night); color: var(--grain); }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .stage h1 { position: absolute; left: var(--edge); top: 13px; font-weight: 900; font-size: clamp(55px, 8.2vw, 233px); letter-spacing: -.055em; line-height: .9; margin-left: -.05em; }
 .stage h1 span { display: inline-block; padding: 0 .06em .24em 0; margin: 0 -.06em -.24em 0; background-size: 340%; background-position: 40% 45%; -webkit-background-clip: text; background-clip: text; transition: color .18s; will-change: transform; }

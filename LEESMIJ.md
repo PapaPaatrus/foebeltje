@@ -16,7 +16,7 @@
 - `site/css/style.css`: bovenaan staan de kleuren, lijnen en maten.
 - `site/js/grid.js`: het raster van vier blokken breed, de stapels en het oneindig scrollen. Een werk krijgt alleen een dubbel blok als er `"double": 1` bij staat in `works.json`; het getal is het beeld uit de stapel dat breed of hoog genoeg is.
 - `site/js/boy.js`: de jongen van korrels: de stroming, de kunst in hem, de kleurgolven en het vooroverbuigen.
-- `site/js/spill.js`: het overgeven, het logo dat kleurt en valt, en het landen in het raster.
+- `site/js/spill.js`: het overgeven, het schilderij dat het logo eraf tikt, en het vloeien naar het raster.
 
 Online hoort alleen de map `site`. De rest van deze map blijft op je eigen Mac.
 
@@ -24,6 +24,7 @@ Online hoort alleen de map `site`. De rest van deze map blijft op je eigen Mac.
 - `versies/versie-1/`: een complete kopie van de eerste site, alleen op je Mac.
 - `versies/versie-2/`: de tweede, met 209 losse werken.
 - `versies/versie-3/`: de derde, met BABY in zijn ogen.
+- `versies/versie-4/`: de vierde, met de reus en de bakstenen muur vol kunst.
 - In GitHub Desktop, onder **Current Branch**: `main` is wat online staat, de andere takken zijn de bewaarde versies.
 
 ## Series

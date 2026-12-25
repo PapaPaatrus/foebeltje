@@ -14,13 +14,39 @@ const BW = .17, BH = BW / 1.618, COLS = 8, ROWS = 7, BRICKS = COLS * ROWS, CW = 
 const NECK = .52;
 const image = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
+const mix = (a, b, t) => a + (b - a) * t;
+// De eigen weg van de kleurbal: gesplitst en dun stuitert hij langs beide armen omhoog, floept als één grote bal zijn hoofd in,
+// en glijdt vanaf zijn kruin kalm naar beneden. Geeft plek in de foto en grootte terug.
+const ARMS = [[[.2, .8], [.375, .47]], [[.845, .79], [.655, .47]]], ROUND = 12.5;
+const roam = (time, side) => {
+  const s = ((time / ROUND) % 1 + 1) % 1, [low, high] = ARMS[side], out = side ? 1 : -1;
+  if (s < .3) {                                     // vier sprongen, steeds sneller
+    const k = (s / .3) ** 1.25 * 4, hop = k % 1, a = (Math.floor(k) + smooth(hop)) / 4, up = Math.sin(hop * Math.PI);
+    return [mix(low[0], high[0], a) + out * up * .012, mix(low[1], high[1], a) - up * .085, .36 + .09 * up];
+  }
+  if (s < .37) {                                    // hup, het hoofd in
+    const k = (s - .3) / .07, e = 1 - (1 - k) ** 3;
+    return [mix(high[0], .512, e), mix(high[1], .2, e) - Math.sin(k * Math.PI) * .05, mix(.5, 1.32, e)];
+  }
+  if (s < .46) {                                    // veert uit onder zijn muts
+    const k = (s - .37) / .09;
+    return [.512, .2 + .03 * k, 1.12 + .2 * Math.cos(k * 14) * Math.exp(-k * 3.2)];
+  }
+  if (s < .88) {                                    // en glijdt rustig omlaag
+    const k = (s - .46) / .42, e = k * k * (3 - 2 * k);
+    return [.512 + Math.sin(k * 6.283) * .045 * Math.sin(k * Math.PI), mix(.23, .86, e), 1.12 - .22 * e + .06 * Math.sin(k * 9)];
+  }
+  const k = smooth((s - .88) / .12);                // splitst weer naar zijn ellebogen
+  return [mix(.512, low[0], k), mix(.86, low[1], k) + Math.sin(k * Math.PI) * .03, mix(.9, .5, k)];
+};
+
 export function startBoy(calm, works) {
   const canvas = document.querySelector('.boy'), stage = canvas.parentElement;
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
   const api = { mouth: [0, 0], progress: 0, kick: 0, face: 0, shake: [0, 0] };
   let W, H, dpr, fx, fy, fw, N = 0, d, data, tint, inside, born = 0, open = 0, last = 0, running = false;
   const mouse = { x: -9999, y: -9999, tx: 0, ty: 0, on: 0, seen: 0, power: 0 };
-  const trail = new Float32Array(TRAIL * 3), flow = new Float32Array(GX * GY * 2), waves = new Float32Array(15);
+  const trail = new Float32Array(TRAIL * 3), size7 = new Float32Array(TRAIL), flow = new Float32Array(GX * GY * 2), waves = new Float32Array(15);
   let ripple = 0;
 
   const layout = () => {
@@ -195,7 +221,7 @@ export function startBoy(calm, works) {
     const dt = Math.min(.04, (now - last) / 1000 || .016), tick = dt * 60; last = now;
     const t = now / 1000, age = calm ? 9 : (now - born) / 1000, p = api.progress;
     // Kracht: bouwt op, barst los, en ebt weg als alles eruit is
-    const force = calm ? 0 : smooth(clamp(p / .1)) * (1 - smooth(clamp((p - .56) / .14)));
+    const force = calm ? 0 : smooth(clamp(p / .1)) * (1 - smooth(clamp((p - .64) / .12)));
     const rage = force * (.45 + .55 * smooth(clamp((p - .08) / .06)));
     api.kick *= .88 ** tick;
     // Eerst haalt hij adem, dan klapt hij voorover en komt boven je hangen; elke golf duwt hem verder
@@ -204,7 +230,7 @@ export function startBoy(calm, works) {
     const rise = -lean * H * .07 - smooth(clamp((p - .2) / .36)) * H * .3 + breath * H * .02, side = lean * (W * .5 - (fx + fw * MOUTH[0])) * .62;
     const wide = calm ? .3 : (clamp(.13 + .1 * Math.sin(t * .9)) + smooth(clamp((p - .07) / .05)) * (.95 + .22 * retch)) * smooth(clamp((age - 1.6) / 1.2));
     open += (wide - open) * .13 * tick;
-    const gone = smooth(clamp((p - .6) / .24));
+    const gone = smooth(clamp((p - .66) / .2));
     // Zijn hoofd trilt; iedere klap tegen het glas komt terug
     const sh = (rage * 6.5 + api.kick * 9) * Math.min(1, fw / 900);
     const jx = (Math.sin(t * 61) + Math.sin(t * 97 + 1)) * .5 * sh, jy = (Math.sin(t * 71 + 2) + Math.sin(t * 109)) * .5 * sh;
@@ -212,15 +238,23 @@ export function startBoy(calm, works) {
     mouse.tx += ((mouse.on ? (mouse.x / W - .5) : Math.sin(t * .3) * .12) - mouse.tx) * .05;
     mouse.ty += ((mouse.on ? (mouse.y / H - .5) : 0) - mouse.ty) * .05;
 
-    // De kijker: volgt je muis met een staart. Laat je hem met rust, dan dwaalt hij zelf door hem heen
-    const idle = !mouse.on && now - mouse.seen > 2600, LR = Math.min(W, H) * (W < 860 ? .3 : .23);
-    const gx = idle ? api.mouth[0] + Math.sin(t * .43) * fw * .2 : mouse.x, gy = idle ? fy + fw * RATIO * (.52 + .27 * Math.sin(t * .31 + 1)) : mouse.y;
-    mouse.power += (((mouse.on || idle) && age > 3.6 && !calm ? (idle ? .72 : 1) * (1 - smooth(clamp((p - .015) / .05))) : 0) - mouse.power) * .06 * tick;
-    if (mouse.power < .02) for (let i = 0; i < TRAIL; i++) { trail[i * 3] = gx; trail[i * 3 + 1] = gy; }
+    // De kijker: volgt je muis, groot als je stilstaat, klein en snel als je beweegt. Laat je hem met rust, dan gaat hij zijn eigen gang
+    const idle = !mouse.on && now - mouse.seen > 1800, LR = Math.min(W, H) * (W < 860 ? .3 : .23);
+    mouse.power += (((mouse.on || idle) && age > 3.2 && !calm ? 1 - smooth(clamp((p - .015) / .05)) : 0) - mouse.power) * .06 * tick;
+    mouse.own = clamp((mouse.own ?? 0) + (idle ? dt / 1.4 : -dt * 4));
+    const speed = Math.hypot(mouse.x - trail[0], mouse.y - trail[1]) / LR, fresh = mouse.power < .02;
     for (let i = 0; i < TRAIL; i++) {
-      const k = i * 3, ox = i ? trail[k - 3] : gx, oy = i ? trail[k - 2] : gy, s = 1 - (1 - (i ? .3 : .24)) ** tick;
-      trail[k] += (ox - trail[k]) * s; trail[k + 1] += (oy - trail[k + 1]) * s;
-      trail[k + 2] = LR * mouse.power * (1 - i * .09) * (1 + .06 * Math.sin(t * 1.7 + i));
+      const k = i * 3;
+      if (idle) {
+        const [u, v, r] = roam(t - i * .045, i % 2), s = fresh ? 1 : mix(.05, 1, mouse.own ** 3);
+        trail[k] += (Math.max(W * .13, Math.min(W * .87, fx + u * fw)) - trail[k]) * s; trail[k + 1] += (fy + v * fw * RATIO - trail[k + 1]) * s;
+        size7[i] += (r * (r < .5 ? fw / 5.9 : LR) * (1 - i * .05) - size7[i]) * s;
+      } else {
+        const ox = i ? trail[k - 3] : mouse.x, oy = i ? trail[k - 2] : mouse.y, s = fresh ? 1 : 1 - (1 - (i ? .3 : .24)) ** tick;
+        trail[k] += (ox - trail[k]) * s; trail[k + 1] += (oy - trail[k + 1]) * s;
+        size7[i] += (LR * (1.2 - .65 * Math.min(1, speed)) * (1 - i * .08) - size7[i]) * .1 * tick;
+      }
+      trail[k + 2] = size7[i] * mouse.power;
     }
 
     // Eén stroming voor alles
