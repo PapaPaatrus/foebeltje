@@ -1,508 +1,211 @@
 [
-  {
-    "slug": "16-july",
-    "title": "16 July",
-    "year": "2025",
-    "kind": "drawing",
-    "text": "",
-    "images": [
-      {
-        "src": "art/16-july/1",
-        "w": 1266,
-        "h": 870
-      },
-      {
-        "src": "art/16-july/2",
-        "w": 1323,
-        "h": 878
-      },
-      {
-        "src": "art/16-july/3",
-        "w": 1334,
-        "h": 855
-      },
-      {
-        "src": "art/16-july/4",
-        "w": 1256,
-        "h": 878
-      },
-      {
-        "src": "art/16-july/5",
-        "w": 1250,
-        "h": 878
-      },
-      {
-        "src": "art/16-july/6",
-        "w": 682,
-        "h": 1028
-      },
-      {
-        "src": "art/16-july/7",
-        "w": 1239,
-        "h": 878
-      }
-    ]
-  },
-  {
-    "slug": "ordered-collage-1",
-    "title": "Ordered collage No.1",
-    "year": "2025",
-    "kind": "painting",
-    "text": "",
-    "images": [
-      {
-        "src": "art/ordered-collage-1/1",
-        "w": 1479,
-        "h": 1019
-      },
-      {
-        "src": "art/ordered-collage-1/2",
-        "w": 1479,
-        "h": 1019
-      },
-      {
-        "src": "art/ordered-collage-1/3",
-        "w": 1480,
-        "h": 1019
-      },
-      {
-        "src": "art/ordered-collage-1/4",
-        "w": 1480,
-        "h": 1019
-      }
-    ]
-  },
-  {
-    "slug": "tussenwervelschijfjes",
-    "title": "Tussenwervelschijfjes",
-    "year": "2025",
-    "kind": "digital",
-    "text": "",
-    "images": [
-      {
-        "src": "art/tussenwervelschijfjes/1",
-        "w": 1420,
-        "h": 2000
-      }
-    ]
-  },
-  {
-    "slug": "disney",
-    "title": "Disney",
-    "year": "2025",
-    "kind": "drawing",
-    "text": "",
-    "images": [
-      {
-        "src": "art/disney/1",
-        "w": 1385,
-        "h": 2000
-      },
-      {
-        "src": "art/disney/2",
-        "w": 1392,
-        "h": 2000
-      }
-    ]
-  },
-  {
-    "slug": "birthday-paintings",
-    "title": "Birthday paintings",
-    "year": "2024",
-    "kind": "painting",
-    "text": "",
-    "images": [
-      {
-        "src": "art/birthday-paintings/1",
-        "w": 2000,
-        "h": 1332
-      },
-      {
-        "src": "art/birthday-paintings/2",
-        "w": 2000,
-        "h": 1490
-      },
-      {
-        "src": "art/birthday-paintings/3",
-        "w": 2000,
-        "h": 1618
-      },
-      {
-        "src": "art/birthday-paintings/4",
-        "w": 2000,
-        "h": 1533
-      },
-      {
-        "src": "art/birthday-paintings/5",
-        "w": 2000,
-        "h": 1575
-      },
-      {
-        "src": "art/birthday-paintings/6",
-        "w": 2000,
-        "h": 1586
-      },
-      {
-        "src": "art/birthday-paintings/7",
-        "w": 2000,
-        "h": 1529
-      }
-    ]
-  },
-  {
-    "slug": "15-august",
-    "title": "15 August",
-    "year": "2025",
-    "kind": "drawing",
-    "text": "",
-    "images": [
-      {
-        "src": "art/15-august/1",
-        "w": 2000,
-        "h": 1429
-      },
-      {
-        "src": "art/15-august/2",
-        "w": 2000,
-        "h": 1429
-      },
-      {
-        "src": "art/15-august/3",
-        "w": 2000,
-        "h": 1429
-      },
-      {
-        "src": "art/15-august/4",
-        "w": 2000,
-        "h": 1429
-      }
-    ]
-  },
-  {
-    "slug": "fietsen",
-    "title": "Fietsen",
-    "year": "2025",
-    "kind": "collage",
-    "text": "",
-    "images": [
-      {
-        "src": "art/fietsen/1",
-        "w": 1139,
-        "h": 1526
-      },
-      {
-        "src": "art/fietsen/2",
-        "w": 1139,
-        "h": 1526
-      }
-    ]
-  },
-  {
-    "slug": "canvas-2020-1",
-    "title": "Canvas No.1",
-    "year": "2020",
-    "kind": "painting",
-    "text": "",
-    "images": [
-      {
-        "src": "art/canvas-2020-1/1",
-        "w": 797,
-        "h": 826
-      }
-    ]
-  },
-  {
-    "slug": "oki",
-    "title": "Oki",
-    "year": "2025",
-    "kind": "drawing",
-    "text": "",
-    "images": [
-      {
-        "src": "art/oki/1",
-        "w": 1582,
-        "h": 1606
-      },
-      {
-        "src": "art/oki/2",
-        "w": 1582,
-        "h": 1606
-      }
-    ]
-  },
-  {
-    "slug": "ordered-collage-2",
-    "title": "Ordered collage No.2",
-    "year": "2025",
-    "kind": "painting",
-    "text": "",
-    "images": [
-      {
-        "src": "art/ordered-collage-2/1",
-        "w": 777,
-        "h": 1019
-      },
-      {
-        "src": "art/ordered-collage-2/2",
-        "w": 592,
-        "h": 958
-      }
-    ]
-  },
-  {
-    "slug": "avrotros",
-    "title": "AVROTROS",
-    "year": "2025",
-    "kind": "collage",
-    "text": "",
-    "images": [
-      {
-        "src": "art/avrotros/1",
-        "w": 1263,
-        "h": 901
-      },
-      {
-        "src": "art/avrotros/2",
-        "w": 1262,
-        "h": 901
-      },
-      {
-        "src": "art/avrotros/3",
-        "w": 1263,
-        "h": 901
-      }
-    ]
-  },
-  {
-    "slug": "time-prison",
-    "title": "Time prison",
-    "year": "2025",
-    "kind": "drawing",
-    "text": "",
-    "images": [
-      {
-        "src": "art/time-prison/1",
-        "w": 1374,
-        "h": 2000
-      },
-      {
-        "src": "art/time-prison/2",
-        "w": 1500,
-        "h": 2000
-      }
-    ]
-  },
-  {
-    "slug": "hoofden",
-    "title": "Hoofden",
-    "year": "2025",
-    "kind": "digital",
-    "text": "",
-    "images": [
-      {
-        "src": "art/hoofden/1",
-        "w": 769,
-        "h": 855
-      },
-      {
-        "src": "art/hoofden/2",
-        "w": 905,
-        "h": 780
-      }
-    ]
-  },
-  {
-    "slug": "four-phases",
-    "title": "Four phases",
-    "year": "2025",
-    "kind": "painting",
-    "text": "",
-    "images": [
-      {
-        "src": "art/four-phases/1",
-        "w": 1500,
-        "h": 2000
-      },
-      {
-        "src": "art/four-phases/2",
-        "w": 1500,
-        "h": 2000
-      },
-      {
-        "src": "art/four-phases/3",
-        "w": 1500,
-        "h": 2000
-      },
-      {
-        "src": "art/four-phases/4",
-        "w": 2000,
-        "h": 816
-      }
-    ]
-  },
-  {
-    "slug": "bomen",
-    "title": "Bomen",
-    "year": "2025",
-    "kind": "landscape",
-    "text": "",
-    "images": [
-      {
-        "src": "art/bomen/1",
-        "w": 1187,
-        "h": 1526
-      }
-    ]
-  },
-  {
-    "slug": "untitled-blue",
-    "title": "Untitled, blue",
-    "year": "2025",
-    "kind": "digital",
-    "text": "",
-    "images": [
-      {
-        "src": "art/untitled-blue/1",
-        "w": 2000,
-        "h": 1176
-      }
-    ]
-  },
-  {
-    "slug": "moki",
-    "title": "Moki",
-    "year": "2025",
-    "kind": "drawing",
-    "text": "",
-    "images": [
-      {
-        "src": "art/moki/1",
-        "w": 1582,
-        "h": 1606
-      }
-    ]
-  },
-  {
-    "slug": "canvas-2020-4",
-    "title": "Canvas No.2",
-    "year": "2020",
-    "kind": "painting",
-    "text": "",
-    "images": [
-      {
-        "src": "art/canvas-2020-4/1",
-        "w": 854,
-        "h": 859
-      }
-    ]
-  },
-  {
-    "slug": "june",
-    "title": "26 June",
-    "year": "2025",
-    "kind": "drawing",
-    "text": "",
-    "images": [
-      {
-        "src": "art/june/1",
-        "w": 1356,
-        "h": 2000
-      }
-    ]
-  },
-  {
-    "slug": "ondersteboven",
-    "title": "Ondersteboven",
-    "year": "2025",
-    "kind": "collage",
-    "text": "",
-    "images": [
-      {
-        "src": "art/ondersteboven/1",
-        "w": 1582,
-        "h": 1526
-      },
-      {
-        "src": "art/ondersteboven/2",
-        "w": 1582,
-        "h": 1526
-      }
-    ]
-  },
-  {
-    "slug": "september-1",
-    "title": "September No.1",
-    "year": "2025",
-    "kind": "drawing",
-    "text": "",
-    "images": [
-      {
-        "src": "art/september-1/1",
-        "w": 1582,
-        "h": 1606
-      },
-      {
-        "src": "art/september-1/2",
-        "w": 1582,
-        "h": 1606
-      },
-      {
-        "src": "art/september-1/3",
-        "w": 1582,
-        "h": 1606
-      }
-    ]
-  },
-  {
-    "slug": "12-august",
-    "title": "12 August",
-    "year": "2025",
-    "kind": "drawing",
-    "text": "",
-    "images": [
-      {
-        "src": "art/12-august/1",
-        "w": 1197,
-        "h": 863
-      },
-      {
-        "src": "art/12-august/2",
-        "w": 1218,
-        "h": 885
-      },
-      {
-        "src": "art/12-august/3",
-        "w": 1239,
-        "h": 885
-      }
-    ]
-  },
-  {
-    "slug": "ordered-collage-3",
-    "title": "Ordered collage No.3",
-    "year": "2025",
-    "kind": "painting",
-    "text": "",
-    "images": [
-      {
-        "src": "art/ordered-collage-3/1",
-        "w": 1332,
-        "h": 999
-      }
-    ]
-  },
-  {
-    "slug": "triptych",
-    "title": "Triptych",
-    "year": "2020",
-    "kind": "painting",
-    "text": "",
-    "images": [
-      {
-        "src": "art/triptych/1",
-        "w": 1056,
-        "h": 999
-      }
-    ]
-  }
+  {"slug":"16-july-1","title":"16 July No.1","year":"2025","kind":"drawing","text":"","images":[{"src":"art/16-july/1","w":1266,"h":870}],"color":[37,14,60]},
+  {"slug":"16-july-2","title":"16 July No.2","year":"2025","kind":"drawing","text":"","images":[{"src":"art/16-july/2","w":1323,"h":878}],"color":[12,12,57]},
+  {"slug":"16-july-3","title":"16 July No.3","year":"2025","kind":"drawing","text":"","images":[{"src":"art/16-july/3","w":1334,"h":855}],"color":[24,9,68]},
+  {"slug":"16-july-4","title":"16 July No.4","year":"2025","kind":"drawing","text":"","images":[{"src":"art/16-july/4","w":1256,"h":878}],"color":[27,16,51]},
+  {"slug":"16-july-5","title":"16 July No.5","year":"2025","kind":"drawing","text":"","images":[{"src":"art/16-july/5","w":1250,"h":878}],"color":[30,27,61]},
+  {"slug":"16-july-6","title":"16 July No.6","year":"2025","kind":"drawing","text":"","images":[{"src":"art/16-july/6","w":682,"h":1028}],"color":[36,22,51]},
+  {"slug":"16-july-7","title":"16 July No.7","year":"2025","kind":"drawing","text":"","images":[{"src":"art/16-july/7","w":1239,"h":878}],"color":[51,26,53]},
+  {"slug":"ordered-collage-no-1","title":"Ordered collage No.1","year":"2025","kind":"painting","text":"","images":[{"src":"art/ordered-collage-1/1","w":1479,"h":1019}],"color":[24,8,73]},
+  {"slug":"ordered-collage-no-2","title":"Ordered collage No.2","year":"2025","kind":"painting","text":"","images":[{"src":"art/ordered-collage-1/2","w":1479,"h":1019}],"color":[11,11,69]},
+  {"slug":"ordered-collage-no-3","title":"Ordered collage No.3","year":"2025","kind":"painting","text":"","images":[{"src":"art/ordered-collage-1/3","w":1480,"h":1019}],"color":[360,8,85]},
+  {"slug":"ordered-collage-no-4","title":"Ordered collage No.4","year":"2025","kind":"painting","text":"","images":[{"src":"art/ordered-collage-1/4","w":1480,"h":1019}],"color":[9,6,67]},
+  {"slug":"ordered-collage-no-5","title":"Ordered collage No.5","year":"2025","kind":"painting","text":"","images":[{"src":"art/ordered-collage-2/1","w":777,"h":1019},{"src":"art/ordered-collage-no-5/n1","w":596,"h":396},{"src":"art/ordered-collage-no-5/n2","w":577,"h":411}],"color":[38,25,42]},
+  {"slug":"ordered-collage-no-6","title":"Ordered collage No.6","year":"2025","kind":"painting","text":"","images":[{"src":"art/ordered-collage-2/2","w":592,"h":958}],"color":[13,21,54]},
+  {"slug":"ordered-collage-no-7","title":"Ordered collage No.7","year":"2025","kind":"painting","text":"","images":[{"src":"art/ordered-collage-3/1","w":1332,"h":999}],"color":[55,6,91]},
+  {"slug":"ordered-collage-no-8","title":"Ordered collage No.8","year":"2025","kind":"painting","text":"","images":[{"src":"art/ordered-collage-no-8/n1","w":512,"h":332},{"src":"art/ordered-collage-no-8/n2","w":509,"h":332},{"src":"art/ordered-collage-no-8/n3","w":509,"h":345},{"src":"art/ordered-collage-no-8/n4","w":512,"h":345}],"color":[20,20,50]},
+  {"slug":"ordered-collage-no-9","title":"Ordered collage No.9","year":"2025","kind":"painting","text":"","images":[{"src":"art/ordered-collage-no-9/n1","w":340,"h":498},{"src":"art/ordered-collage-no-9/n2","w":312,"h":498},{"src":"art/ordered-collage-no-9/n3","w":309,"h":498},{"src":"art/ordered-collage-no-9/n4","w":309,"h":498}],"color":[38,23,39]},
+  {"slug":"ordered-collage-no-10","title":"Ordered collage No.10","year":"2025","kind":"painting","text":"","images":[{"src":"art/ordered-collage-no-10/n1","w":645,"h":455},{"src":"art/ordered-collage-no-10/n2","w":645,"h":459}],"color":[36,24,56]},
+  {"slug":"ordered-collage-no-11","title":"Ordered collage No.11","year":"2025","kind":"painting","text":"","images":[{"src":"art/ordered-collage-no-11/n1","w":791,"h":518},{"src":"art/ordered-collage-no-11/n2","w":476,"h":322},{"src":"art/ordered-collage-no-11/n3","w":476,"h":323}],"color":[13,17,47]},
+  {"slug":"ordered-collage-no-12","title":"Ordered collage No.12","year":"2025","kind":"painting","text":"","images":[{"src":"art/ordered-collage-no-12/n1","w":285,"h":455},{"src":"art/ordered-collage-no-12/n2","w":293,"h":455},{"src":"art/ordered-collage-no-12/n3","w":284,"h":455},{"src":"art/ordered-collage-no-12/n4","w":280,"h":455}],"color":[16,35,52]},
+  {"slug":"tussenwervelschijfjes","title":"Tussenwervelschijfjes","year":"2025","kind":"digital","text":"","images":[{"src":"art/tussenwervelschijfjes/1","w":1420,"h":2000}],"color":[45,8,61]},
+  {"slug":"disney","title":"Disney","year":"2025","kind":"drawing","text":"","images":[{"src":"art/disney/1","w":1385,"h":2000},{"src":"art/disney/2","w":1392,"h":2000}],"color":[11,13,57]},
+  {"slug":"birthday-painting-1","title":"Birthday painting No.1","year":"2024","kind":"painting","text":"","images":[{"src":"art/birthday-paintings/1","w":2000,"h":1332}],"color":[5,43,60]},
+  {"slug":"birthday-painting-2","title":"Birthday painting No.2","year":"2024","kind":"painting","text":"","images":[{"src":"art/birthday-paintings/2","w":2000,"h":1490}],"color":[1,23,64]},
+  {"slug":"birthday-painting-3","title":"Birthday painting No.3","year":"2024","kind":"painting","text":"","images":[{"src":"art/birthday-paintings/3","w":2000,"h":1618}],"color":[13,44,50]},
+  {"slug":"birthday-painting-4","title":"Birthday painting No.4","year":"2024","kind":"painting","text":"","images":[{"src":"art/birthday-paintings/4","w":2000,"h":1533}],"color":[6,46,55]},
+  {"slug":"birthday-painting-5","title":"Birthday painting No.5","year":"2024","kind":"painting","text":"","images":[{"src":"art/birthday-paintings/5","w":2000,"h":1575}],"color":[6,48,60]},
+  {"slug":"birthday-painting-6","title":"Birthday painting No.6","year":"2024","kind":"painting","text":"","images":[{"src":"art/birthday-paintings/6","w":2000,"h":1586}],"color":[16,21,49]},
+  {"slug":"birthday-painting-7","title":"Birthday painting No.7","year":"2024","kind":"painting","text":"","images":[{"src":"art/birthday-paintings/7","w":2000,"h":1529}],"color":[4,35,62]},
+  {"slug":"15-august-1","title":"15 August No.1","year":"2025","kind":"drawing","text":"","images":[{"src":"art/15-august/1","w":2000,"h":1429}],"color":[347,11,45]},
+  {"slug":"15-august-2","title":"15 August No.2","year":"2025","kind":"drawing","text":"","images":[{"src":"art/15-august/2","w":2000,"h":1429}],"color":[33,12,82]},
+  {"slug":"15-august-3","title":"15 August No.3","year":"2025","kind":"drawing","text":"","images":[{"src":"art/15-august/3","w":2000,"h":1429}],"color":[53,6,82]},
+  {"slug":"15-august-4","title":"15 August No.4","year":"2025","kind":"drawing","text":"","images":[{"src":"art/15-august/4","w":2000,"h":1429}],"color":[25,10,66]},
+  {"slug":"12-august-1","title":"12 August No.1","year":"2025","kind":"drawing","text":"","images":[{"src":"art/12-august/1","w":1197,"h":863}],"color":[29,27,50]},
+  {"slug":"12-august-2","title":"12 August No.2","year":"2025","kind":"drawing","text":"","images":[{"src":"art/12-august/2","w":1218,"h":885}],"color":[27,15,57]},
+  {"slug":"12-august-3","title":"12 August No.3","year":"2025","kind":"drawing","text":"","images":[{"src":"art/12-august/3","w":1239,"h":885}],"color":[41,10,44]},
+  {"slug":"september-1","title":"September No.1","year":"2025","kind":"drawing","text":"","images":[{"src":"art/september-1/1","w":1582,"h":1606}],"color":[31,10,21]},
+  {"slug":"september-2","title":"September No.2","year":"2025","kind":"drawing","text":"","images":[{"src":"art/september-1/2","w":1582,"h":1606}],"color":[34,9,26]},
+  {"slug":"september-3","title":"September No.3","year":"2025","kind":"drawing","text":"","images":[{"src":"art/september-1/3","w":1582,"h":1606}],"color":[35,7,25]},
+  {"slug":"fietsen","title":"Fietsen","year":"2025","kind":"collage","text":"","images":[{"src":"art/fietsen/1","w":1139,"h":1526},{"src":"art/fietsen/2","w":1139,"h":1526}],"color":[41,22,58]},
+  {"slug":"canvas-2020-1","title":"Canvas No.1","year":"2020","kind":"painting","text":"","images":[{"src":"art/canvas-2020-1/1","w":797,"h":826}],"color":[270,8,37]},
+  {"slug":"canvas-2020-4","title":"Canvas No.2","year":"2020","kind":"painting","text":"","images":[{"src":"art/canvas-2020-4/1","w":854,"h":859}],"color":[337,4,28]},
+  {"slug":"canvas-2020-3","title":"Canvas No.3","year":"2020","kind":"painting","text":"","images":[{"src":"art/canvas-2020-3/n1","w":801,"h":807}],"color":[1,5,43]},
+  {"slug":"canvas-2020-5","title":"Canvas No.4","year":"2020","kind":"painting","text":"","images":[{"src":"art/canvas-2020-5/n1","w":804,"h":819}],"color":[192,4,37]},
+  {"slug":"triptych","title":"Triptych","year":"2020","kind":"painting","text":"","images":[{"src":"art/triptych/1","w":1056,"h":999}],"color":[232,8,49]},
+  {"slug":"oki","title":"Oki","year":"2025","kind":"drawing","text":"","images":[{"src":"art/oki/1","w":1582,"h":1606}],"color":[196,11,23]},
+  {"slug":"oki-2","title":"Oki No.2","year":"2025","kind":"drawing","text":"","images":[{"src":"art/oki/2","w":1582,"h":1606}],"color":[33,9,18]},
+  {"slug":"avrotros-1","title":"AVROTROS No.1","year":"2025","kind":"collage","text":"","images":[{"src":"art/avrotros/1","w":1263,"h":901}],"color":[118,7,34]},
+  {"slug":"avrotros-2","title":"AVROTROS No.2","year":"2025","kind":"collage","text":"","images":[{"src":"art/avrotros/2","w":1262,"h":901}],"color":[217,6,23]},
+  {"slug":"avrotros-3","title":"AVROTROS No.3","year":"2025","kind":"collage","text":"","images":[{"src":"art/avrotros/3","w":1263,"h":901}],"color":[16,13,45]},
+  {"slug":"avrotros-4","title":"AVROTROS No.4","year":"2025","kind":"collage","text":"","images":[{"src":"art/avrotros-4/n1","w":1262,"h":901}],"color":[100,6,27]},
+  {"slug":"time-prison-1","title":"Time prison No.1","year":"2025","kind":"drawing","text":"","images":[{"src":"art/time-prison/1","w":1374,"h":2000}],"color":[19,21,54]},
+  {"slug":"time-prison-2","title":"Time prison No.2","year":"2025","kind":"drawing","text":"","images":[{"src":"art/time-prison/2","w":1500,"h":2000}],"color":[36,13,39]},
+  {"slug":"time-prison-3","title":"Time prison No.3","year":"2025","kind":"drawing","text":"","images":[{"src":"art/time-prison-3/n1","w":1200,"h":1600}],"color":[35,9,35]},
+  {"slug":"hoofden-1","title":"Hoofden No.1","year":"2025","kind":"digital","text":"","images":[{"src":"art/hoofden/1","w":769,"h":855}],"color":[27,8,71]},
+  {"slug":"hoofden-2","title":"Hoofden No.2","year":"2025","kind":"digital","text":"","images":[{"src":"art/hoofden/2","w":905,"h":780}],"color":[344,6,72]},
+  {"slug":"de-mannen","title":"De mannen","year":"2025","kind":"digital","text":"","images":[{"src":"art/de-mannen/n1","w":1600,"h":1061}],"color":[62,1,96]},
+  {"slug":"poster-1","title":"Poster No.1","year":"2025","kind":"collage","text":"","images":[{"src":"art/poster-1/n1","w":1600,"h":1496}],"color":[30,15,58]},
+  {"slug":"losse-mond","title":"Losse mond","year":"2025","kind":"collage","text":"","images":[{"src":"art/losse-mond/n1","w":1600,"h":1496}],"color":[63,8,68]},
+  {"slug":"four-phases","title":"Four phases","year":"2025","kind":"painting","text":"","images":[{"src":"art/four-phases/4","w":2000,"h":816},{"src":"art/four-phases/3","w":1500,"h":2000},{"src":"art/four-phases/2","w":1500,"h":2000},{"src":"art/four-phases/1","w":1500,"h":2000}],"color":[125,18,41]},
+  {"slug":"pink-face","title":"Pink face","year":"2025","kind":"painting","text":"","images":[{"src":"art/pink-face/n1","w":1558,"h":1600}],"color":[25,13,51]},
+  {"slug":"bomen","title":"Bomen","year":"2025","kind":"landscape","text":"","images":[{"src":"art/bomen/1","w":1187,"h":1526}],"color":[73,12,32]},
+  {"slug":"untitled-blue","title":"Untitled, blue","year":"2025","kind":"digital","text":"","images":[{"src":"art/untitled-blue/1","w":2000,"h":1176}],"color":[223,19,51]},
+  {"slug":"moki","title":"Moki","year":"2025","kind":"drawing","text":"","images":[{"src":"art/moki/1","w":1582,"h":1606}],"color":[32,4,25]},
+  {"slug":"june","title":"26 June","year":"2025","kind":"drawing","text":"","images":[{"src":"art/june/1","w":1356,"h":2000}],"color":[43,15,51]},
+  {"slug":"ondersteboven","title":"Ondersteboven","year":"2025","kind":"collage","text":"","images":[{"src":"art/ondersteboven/1","w":1582,"h":1526},{"src":"art/ondersteboven/2","w":1582,"h":1526}],"color":[73,12,39]},
+  {"slug":"rubble-1","title":"Rubble No.1","year":"2026","kind":"painting","text":"","images":[{"src":"art/rubble-1/n1","w":1123,"h":1600},{"src":"art/rubble-1/n2","w":1200,"h":1600}],"color":[215,22,42]},
+  {"slug":"rubble-2","title":"Rubble No.2","year":"2026","kind":"painting","text":"","images":[{"src":"art/rubble-2/n1","w":1103,"h":1600},{"src":"art/rubble-2/n2","w":1600,"h":1245}],"color":[217,14,49]},
+  {"slug":"rubble-3","title":"Rubble No.3","year":"2026","kind":"painting","text":"","images":[{"src":"art/rubble-3/n1","w":1204,"h":1600},{"src":"art/rubble-3/n2","w":1112,"h":1600},{"src":"art/rubble-3/n3","w":1200,"h":1600}],"color":[20,13,70]},
+  {"slug":"rubble-4","title":"Rubble No.4","year":"2026","kind":"painting","text":"","images":[{"src":"art/rubble-4/n1","w":1142,"h":1600},{"src":"art/rubble-4/n2","w":1151,"h":1600},{"src":"art/rubble-4/n3","w":1200,"h":1600}],"color":[294,18,77]},
+  {"slug":"rubble-5","title":"Rubble No.5","year":"2026","kind":"painting","text":"","images":[{"src":"art/rubble-5/n1","w":1589,"h":1600},{"src":"art/rubble-5/n2","w":1200,"h":1600}],"color":[9,25,49]},
+  {"slug":"rubble-6","title":"Rubble No.6","year":"2026","kind":"painting","text":"","images":[{"src":"art/rubble-6/n1","w":1600,"h":1600},{"src":"art/rubble-6/n2","w":1200,"h":1600}],"color":[39,44,51]},
+  {"slug":"rubble-7","title":"Rubble No.7","year":"2026","kind":"painting","text":"","images":[{"src":"art/rubble-7/n1","w":1600,"h":1572},{"src":"art/rubble-7/n2","w":1600,"h":1200},{"src":"art/rubble-7/n3","w":1200,"h":1600}],"color":[31,31,56]},
+  {"slug":"rubble-8","title":"Rubble No.8","year":"2026","kind":"painting","text":"","images":[{"src":"art/rubble-8/n1","w":1600,"h":1591},{"src":"art/rubble-8/n2","w":1600,"h":1200},{"src":"art/rubble-8/n3","w":1571,"h":1600}],"color":[259,23,61]},
+  {"slug":"rubble-9","title":"Rubble No.9","year":"2026","kind":"painting","text":"","images":[{"src":"art/rubble-9/n1","w":1534,"h":1600},{"src":"art/rubble-9/n2","w":1600,"h":1554}],"color":[207,21,57]},
+  {"slug":"rubble-10","title":"Rubble No.10","year":"2026","kind":"painting","text":"","images":[{"src":"art/rubble-10/n1","w":1141,"h":1600},{"src":"art/rubble-10/n2","w":1200,"h":1600},{"src":"art/rubble-10/n3","w":1200,"h":1600}],"color":[30,6,74]},
+  {"slug":"rubble-11","title":"Rubble No.11","year":"2026","kind":"painting","text":"","images":[{"src":"art/rubble-11/n1","w":1600,"h":1572},{"src":"art/rubble-11/n2","w":1200,"h":1600},{"src":"art/rubble-11/n3","w":1200,"h":1600}],"color":[6,19,62]},
+  {"slug":"rubble-12","title":"Rubble No.12","year":"2026","kind":"painting","text":"","images":[{"src":"art/rubble-12/n1","w":1494,"h":1600},{"src":"art/rubble-12/n2","w":1200,"h":1600},{"src":"art/rubble-12/n3","w":1200,"h":1600}],"color":[70,18,49]},
+  {"slug":"surface-1","title":"Surface No.1","year":"2026","kind":"painting","text":"","images":[{"src":"art/surface-1/n1","w":1585,"h":1600}],"color":[16,6,76]},
+  {"slug":"surface-2","title":"Surface No.2","year":"2026","kind":"painting","text":"","images":[{"src":"art/surface-2/n1","w":1600,"h":1600}],"color":[32,23,73]},
+  {"slug":"surface-3","title":"Surface No.3","year":"2026","kind":"painting","text":"","images":[{"src":"art/surface-3/n1","w":1600,"h":1271}],"color":[133,3,75]},
+  {"slug":"surface-4","title":"Surface No.4","year":"2026","kind":"painting","text":"","images":[{"src":"art/surface-4/n1","w":1600,"h":1272},{"src":"art/surface-4/n2","w":1600,"h":1210}],"color":[211,6,56]},
+  {"slug":"surface-5","title":"Surface No.5","year":"2026","kind":"painting","text":"","images":[{"src":"art/surface-5/n1","w":1600,"h":1600}],"color":[186,8,63]},
+  {"slug":"surface-6","title":"Surface No.6","year":"2026","kind":"painting","text":"","images":[{"src":"art/surface-6/n1","w":1589,"h":1600}],"color":[212,9,82]},
+  {"slug":"surface-7","title":"Surface No.7","year":"2026","kind":"painting","text":"","images":[{"src":"art/surface-7/n1","w":1578,"h":1600}],"color":[212,13,65]},
+  {"slug":"surface-8","title":"Surface No.8","year":"2026","kind":"painting","text":"","images":[{"src":"art/surface-8/n1","w":1600,"h":1600},{"src":"art/surface-8/n2","w":1200,"h":1600}],"color":[31,16,79]},
+  {"slug":"fire-cave","title":"Fire cave","year":"2026","kind":"drawing","text":"","images":[{"src":"art/fire-cave/n1","w":1600,"h":1112}],"color":[28,31,45]},
+  {"slug":"fire-cave-2","title":"Fire cave No.2","year":"2026","kind":"drawing","text":"","images":[{"src":"art/fire-cave-2/n1","w":1600,"h":1207}],"color":[1,20,71]},
+  {"slug":"ink-tree","title":"Ink tree","year":"2026","kind":"drawing","text":"","images":[{"src":"art/ink-tree/n1","w":1164,"h":1600},{"src":"art/ink-tree/n2","w":918,"h":1600}],"color":[150,0,78]},
+  {"slug":"scroll","title":"Scroll","year":"2025","kind":"drawing","text":"","images":[{"src":"art/scroll/n1","w":1200,"h":1600}],"color":[30,19,47]},
+  {"slug":"under-the-viaduct","title":"Under the viaduct","year":"2026","kind":"landscape","text":"","images":[{"src":"art/under-the-viaduct/n1","w":1600,"h":1120},{"src":"art/under-the-viaduct/n2","w":1600,"h":1124}],"color":[242,7,78]},
+  {"slug":"green-strokes","title":"Green strokes","year":"2026","kind":"landscape","text":"","images":[{"src":"art/green-strokes/n1","w":1600,"h":1144}],"color":[184,12,84]},
+  {"slug":"paths-and-hedges","title":"Paths and hedges","year":"2026","kind":"landscape","text":"","images":[{"src":"art/paths-and-hedges/n1","w":1600,"h":1304}],"color":[95,7,82]},
+  {"slug":"tree-temple","title":"Tree temple","year":"2026","kind":"landscape","text":"","images":[{"src":"art/tree-temple/n1","w":800,"h":1600}],"color":[146,2,90]},
+  {"slug":"listening-ears","title":"Green ears","year":"2026","kind":"landscape","text":"","images":[{"src":"art/listening-ears/n1","w":1600,"h":1229},{"src":"art/listening-ears/n2","w":1253,"h":1600}],"color":[117,3,89]},
+  {"slug":"two-listeners","title":"Two listeners","year":"2026","kind":"landscape","text":"","images":[{"src":"art/two-listeners/n1","w":1600,"h":1111}],"color":[123,2,93]},
+  {"slug":"roundabout","title":"Roundabout","year":"2026","kind":"landscape","text":"","images":[{"src":"art/roundabout/n1","w":1600,"h":1321},{"src":"art/roundabout/n2","w":1600,"h":1393}],"color":[136,4,84]},
+  {"slug":"route-sketch","title":"Route sketch","year":"2026","kind":"landscape","text":"","images":[{"src":"art/route-sketch/n1","w":1600,"h":1196},{"src":"art/route-sketch/n2","w":1600,"h":1144}],"color":[215,3,95]},
+  {"slug":"tree-lines","title":"Tree lines","year":"2026","kind":"landscape","text":"","images":[{"src":"art/tree-lines/n1","w":1600,"h":1108},{"src":"art/tree-lines/n2","w":1600,"h":1166}],"color":[255,1,95]},
+  {"slug":"crossing","title":"Crossing","year":"2026","kind":"landscape","text":"","images":[{"src":"art/crossing/n1","w":1600,"h":1091},{"src":"art/crossing/n2","w":1600,"h":1091}],"color":[53,1,95]},
+  {"slug":"swamp-plan","title":"Swamp forest, night plan","year":"2026","kind":"landscape","text":"","images":[{"src":"art/swamp-plan/n1","w":1600,"h":1131},{"src":"art/swamp-plan/n2","w":1600,"h":1131}],"color":[269,2,52]},
+  {"slug":"swamp-contours","title":"Swamp forest, contours","year":"2026","kind":"landscape","text":"","images":[{"src":"art/swamp-contours/n1","w":1600,"h":1131}],"color":[96,7,48]},
+  {"slug":"embankment","title":"Embankment","year":"2026","kind":"landscape","text":"","images":[{"src":"art/embankment/n1","w":1600,"h":990}],"color":[277,1,78]},
+  {"slug":"floating-forest","title":"Floating forest","year":"2026","kind":"landscape","text":"","images":[{"src":"art/floating-forest/n1","w":1216,"h":848}],"color":[89,4,81]},
+  {"slug":"barn-and-tree","title":"Barn and tree","year":"2026","kind":"landscape","text":"","images":[{"src":"art/barn-and-tree/n1","w":809,"h":473}],"color":[65,9,77]},
+  {"slug":"road-and-trees","title":"Road and trees","year":"2026","kind":"landscape","text":"","images":[{"src":"art/road-and-trees/n1","w":1600,"h":981}],"color":[215,1,78]},
+  {"slug":"steel-wall","title":"Steel wall, section","year":"2026","kind":"landscape","text":"","images":[{"src":"art/steel-wall/n1","w":1191,"h":842}],"color":[21,4,82]},
+  {"slug":"reed-section","title":"Reed, section","year":"2026","kind":"landscape","text":"","images":[{"src":"art/reed-section/n1","w":1191,"h":843}],"color":[255,0,91]},
+  {"slug":"between-roads","title":"Between roads","year":"2026","kind":"landscape","text":"","images":[{"src":"art/between-roads/n1","w":1600,"h":1112}],"color":[106,3,80]},
+  {"slug":"bend","title":"The bend","year":"2026","kind":"landscape","text":"","images":[{"src":"art/bend/n1","w":1600,"h":873},{"src":"art/bend/n2","w":1600,"h":873},{"src":"art/bend/n3","w":1600,"h":873}],"color":[260,3,48]},
+  {"slug":"swamp-points","title":"Swamp forest, dots","year":"2026","kind":"landscape","text":"","images":[{"src":"art/swamp-points/n1","w":1600,"h":1131},{"src":"art/swamp-points/n2","w":1600,"h":1131}],"color":[262,1,90]},
+  {"slug":"typologies","title":"Ways of slowing down","year":"2026","kind":"landscape","text":"","images":[{"src":"art/typologies/n1","w":1600,"h":1088}],"color":[349,0,97]},
+  {"slug":"schie-night","title":"Schie, blue","year":"2026","kind":"landscape","text":"","images":[{"src":"art/schie-night/n1","w":1600,"h":1131}],"color":[233,1,80]},
+  {"slug":"schie-lines","title":"Schie, lines","year":"2026","kind":"landscape","text":"","images":[{"src":"art/schie-lines/n1","w":1600,"h":1104},{"src":"art/schie-lines/n2","w":1600,"h":1104}],"color":[59,3,77]},
+  {"slug":"knot","title":"Knot","year":"2026","kind":"landscape","text":"","images":[{"src":"art/knot/n1","w":1131,"h":1600}],"color":[33,4,39]},
+  {"slug":"highway-as-a-barrier","title":"Highway as a barrier","year":"2026","kind":"landscape","text":"","images":[{"src":"art/highway-as-a-barrier/n1","w":1600,"h":1112},{"src":"art/highway-as-a-barrier/n2","w":1600,"h":1112}],"color":[134,2,71]},
+  {"slug":"masterplan-dark","title":"Living Ruin, dark plan","year":"2026","kind":"landscape","text":"","images":[{"src":"art/masterplan-dark/n1","w":1600,"h":612}],"color":[57,2,49]},
+  {"slug":"section-1","title":"Living Ruin, section 1","year":"2026","kind":"landscape","text":"","images":[{"src":"art/section-1/n1","w":1600,"h":910},{"src":"art/section-1/n2","w":1600,"h":910}],"color":[210,1,95]},
+  {"slug":"section-2","title":"Living Ruin, section 2","year":"2026","kind":"landscape","text":"","images":[{"src":"art/section-2/n1","w":1600,"h":928},{"src":"art/section-2/n2","w":1600,"h":928}],"color":[208,2,86]},
+  {"slug":"section-3","title":"Living Ruin, section 3","year":"2026","kind":"landscape","text":"","images":[{"src":"art/section-3/n1","w":1600,"h":803},{"src":"art/section-3/n2","w":1600,"h":803}],"color":[208,1,93]},
+  {"slug":"section-4","title":"Living Ruin, section 4","year":"2026","kind":"landscape","text":"","images":[{"src":"art/section-4/n1","w":1600,"h":982},{"src":"art/section-4/n2","w":1600,"h":982}],"color":[209,1,83]},
+  {"slug":"section-5","title":"Living Ruin, section 5","year":"2026","kind":"landscape","text":"","images":[{"src":"art/section-5/n1","w":1600,"h":1132},{"src":"art/section-5/n2","w":1600,"h":1132}],"color":[208,2,89]},
+  {"slug":"section-6","title":"Living Ruin, section 6","year":"2026","kind":"landscape","text":"","images":[{"src":"art/section-6/n1","w":1600,"h":1043},{"src":"art/section-6/n2","w":1600,"h":1043}],"color":[208,1,86]},
+  {"slug":"masterplan","title":"Living Ruin, plan","year":"2026","kind":"landscape","text":"","images":[{"src":"art/masterplan/n1","w":1600,"h":1131}],"color":[143,3,91]},
+  {"slug":"four-bridges","title":"Four bridges","year":"2026","kind":"landscape","text":"","images":[{"src":"art/four-bridges/n1","w":1600,"h":566}],"color":[244,2,76]},
+  {"slug":"composition","title":"Composition","year":"2026","kind":"landscape","text":"","images":[{"src":"art/composition/n1","w":1600,"h":612},{"src":"art/composition/n2","w":1600,"h":612}],"color":[335,0,95]},
+  {"slug":"big-system","title":"The large system","year":"2026","kind":"landscape","text":"","images":[{"src":"art/big-system/n1","w":1600,"h":1131}],"color":[308,2,22]},
+  {"slug":"green-routes","title":"Green routes","year":"2026","kind":"landscape","text":"","images":[{"src":"art/green-routes/n1","w":1192,"h":843}],"color":[73,2,71]},
+  {"slug":"growing-old","title":"Growing old","year":"2026","kind":"landscape","text":"","images":[{"src":"art/growing-old/n1","w":1600,"h":1205}],"color":[51,4,64]},
+  {"slug":"living-ruin-1","title":"Living ruin No.1","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-1/n1","w":1200,"h":1600},{"src":"art/living-ruin-1/n2","w":1200,"h":1600}],"color":[77,17,38]},
+  {"slug":"living-ruin-2","title":"Living ruin No.2","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-2/n1","w":1374,"h":1600}],"color":[56,9,42]},
+  {"slug":"living-ruin-3","title":"Living ruin No.3","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-3/n1","w":1200,"h":1600}],"color":[39,8,46]},
+  {"slug":"living-ruin-4","title":"Living ruin No.4","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-4/n1","w":1600,"h":1200}],"color":[192,16,43]},
+  {"slug":"living-ruin-5","title":"Living ruin No.5","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-5/n1","w":1200,"h":1600}],"color":[43,14,45]},
+  {"slug":"living-ruin-6","title":"Living ruin No.6","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-6/n1","w":1200,"h":1600}],"color":[45,11,42]},
+  {"slug":"living-ruin-7","title":"Living ruin No.7","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-7/n1","w":1200,"h":1600}],"color":[65,14,41]},
+  {"slug":"living-ruin-8","title":"Living ruin No.8","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-8/n1","w":1200,"h":1600}],"color":[84,18,42]},
+  {"slug":"living-ruin-9","title":"Living ruin No.9","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-9/n1","w":1200,"h":1600}],"color":[59,7,47]},
+  {"slug":"living-ruin-10","title":"Living ruin No.10","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-10/n1","w":1200,"h":1600}],"color":[78,4,52]},
+  {"slug":"living-ruin-11","title":"Living ruin No.11","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-11/n1","w":1200,"h":1600}],"color":[41,12,50]},
+  {"slug":"living-ruin-12","title":"Living ruin No.12","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-12/n1","w":1200,"h":1600}],"color":[132,7,46]},
+  {"slug":"living-ruin-13","title":"Living ruin No.13","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-13/n1","w":1200,"h":1600}],"color":[32,10,49]},
+  {"slug":"living-ruin-14","title":"Living ruin No.14","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-14/n1","w":1600,"h":1200}],"color":[54,12,28]},
+  {"slug":"living-ruin-15","title":"Living ruin No.15","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-15/n1","w":1200,"h":1600}],"color":[99,16,36]},
+  {"slug":"living-ruin-16","title":"Living ruin No.16","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-16/n1","w":1600,"h":1200}],"color":[183,11,55]},
+  {"slug":"living-ruin-17","title":"Living ruin No.17","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-17/n1","w":1200,"h":1600},{"src":"art/living-ruin-17/n2","w":1200,"h":1600}],"color":[105,16,43]},
+  {"slug":"living-ruin-18","title":"Living ruin No.18","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-18/n1","w":1200,"h":1600}],"color":[330,22,39]},
+  {"slug":"living-ruin-19","title":"Living ruin No.19","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-19/n1","w":1600,"h":1200},{"src":"art/living-ruin-19/n2","w":1200,"h":1600}],"color":[42,20,37]},
+  {"slug":"living-ruin-20","title":"Living ruin No.20","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-20/n1","w":1600,"h":1200}],"color":[41,10,47]},
+  {"slug":"living-ruin-21","title":"Living ruin No.21","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-21/n1","w":1200,"h":1600}],"color":[210,21,51]},
+  {"slug":"living-ruin-22","title":"Living ruin No.22","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-22/n1","w":1200,"h":1600}],"color":[74,14,45]},
+  {"slug":"living-ruin-23","title":"Living ruin No.23","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-23/n1","w":1200,"h":1600}],"color":[189,31,44]},
+  {"slug":"living-ruin-24","title":"Living ruin No.24","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-24/n1","w":1600,"h":1200}],"color":[211,27,52]},
+  {"slug":"living-ruin-25","title":"Living ruin No.25","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-25/n1","w":1200,"h":1600}],"color":[119,13,43]},
+  {"slug":"living-ruin-26","title":"Living ruin No.26","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-26/n1","w":1200,"h":1600}],"color":[204,12,43]},
+  {"slug":"living-ruin-27","title":"Living ruin No.27","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-27/n1","w":1600,"h":1200}],"color":[218,11,44]},
+  {"slug":"living-ruin-28","title":"Living ruin No.28","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-28/n1","w":1600,"h":1200}],"color":[70,21,45]},
+  {"slug":"living-ruin-29","title":"Living ruin No.29","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-29/n1","w":1200,"h":1600}],"color":[37,13,53]},
+  {"slug":"living-ruin-30","title":"Living ruin No.30","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-30/n1","w":1200,"h":1600}],"color":[79,3,48]},
+  {"slug":"living-ruin-31","title":"Living ruin No.31","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-31/n1","w":1200,"h":1600}],"color":[43,17,55]},
+  {"slug":"living-ruin-32","title":"Living ruin No.32","year":"2026","kind":"photo","text":"","images":[{"src":"art/living-ruin-32/n1","w":1125,"h":1201}],"color":[112,22,38]},
+  {"slug":"living-ruin-33","title":"Living ruin No.33","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-33/n1","w":1600,"h":1200}],"color":[69,15,55]},
+  {"slug":"living-ruin-34","title":"Living ruin No.34","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-34/n1","w":1200,"h":1600}],"color":[218,11,25]},
+  {"slug":"living-ruin-35","title":"Living ruin No.35","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-35/n1","w":1600,"h":1200}],"color":[76,22,42]},
+  {"slug":"living-ruin-36","title":"Living ruin No.36","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-36/n1","w":1600,"h":1200}],"color":[174,18,40]},
+  {"slug":"living-ruin-37","title":"Living ruin No.37","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-37/n1","w":1600,"h":1200}],"color":[84,10,47]},
+  {"slug":"living-ruin-38","title":"Living ruin No.38","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-38/n1","w":1600,"h":720}],"color":[39,5,18]},
+  {"slug":"living-ruin-39","title":"Living ruin No.39","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-39/n1","w":720,"h":1600}],"color":[33,4,39]},
+  {"slug":"living-ruin-40","title":"Living ruin No.40","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-40/n1","w":720,"h":1600}],"color":[24,18,51]},
+  {"slug":"living-ruin-41","title":"Living ruin No.41","year":"2024","kind":"photo","text":"","images":[{"src":"art/living-ruin-41/n1","w":1600,"h":720}],"color":[25,7,26]},
+  {"slug":"living-ruin-42","title":"Living ruin No.42","year":"2025","kind":"photo","text":"","images":[{"src":"art/living-ruin-42/n1","w":1600,"h":724}],"color":[50,8,38]},
+  {"slug":"living-ruin-43","title":"Living ruin No.43","year":"2025","kind":"photo","text":"","images":[{"src":"art/living-ruin-43/n1","w":1600,"h":701}],"color":[71,11,40]},
+  {"slug":"living-ruin-44","title":"Living ruin No.44","year":"2025","kind":"photo","text":"","images":[{"src":"art/living-ruin-44/n1","w":144,"h":320}],"color":[210,21,37]},
+  {"slug":"living-ruin-45","title":"Living ruin No.45","year":"2025","kind":"photo","text":"","images":[{"src":"art/living-ruin-45/n1","w":1600,"h":720}],"color":[30,4,42]},
+  {"slug":"living-ruin-46","title":"Living ruin No.46","year":"2025","kind":"photo","text":"","images":[{"src":"art/living-ruin-46/n1","w":1600,"h":720}],"color":[199,7,26]},
+  {"slug":"living-ruin-47","title":"Living ruin No.47","year":"2025","kind":"photo","text":"","images":[{"src":"art/living-ruin-47/n1","w":720,"h":1600}],"color":[5,12,52]},
+  {"slug":"living-ruin-48","title":"Living ruin No.48","year":"2025","kind":"photo","text":"","images":[{"src":"art/living-ruin-48/n1","w":720,"h":1600}],"color":[214,5,29]},
+  {"slug":"living-ruin-49","title":"Living ruin No.49","year":"2025","kind":"photo","text":"","images":[{"src":"art/living-ruin-49/n1","w":720,"h":1600}],"color":[204,9,37]},
+  {"slug":"living-ruin-50","title":"Living ruin No.50","year":"2025","kind":"photo","text":"","images":[{"src":"art/living-ruin-50/n1","w":720,"h":1600}],"color":[25,5,39]},
+  {"slug":"living-ruin-51","title":"Living ruin No.51","year":"2025","kind":"photo","text":"","images":[{"src":"art/living-ruin-51/n1","w":1600,"h":720}],"color":[231,9,39]},
+  {"slug":"living-ruin-52","title":"Living ruin No.52","year":"2025","kind":"photo","text":"","images":[{"src":"art/living-ruin-52/n1","w":720,"h":1600}],"color":[21,14,45]},
+  {"slug":"plum-village-1","title":"Plum Village No.1","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-1/n1","w":1200,"h":1600}],"color":[98,12,30]},
+  {"slug":"plum-village-2","title":"Plum Village No.2","year":"2024","kind":"photo","text":"","images":[{"src":"art/plum-village-2/n1","w":1600,"h":1200}],"color":[70,25,39]},
+  {"slug":"plum-village-3","title":"Plum Village No.3","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-3/n1","w":1200,"h":1600}],"color":[37,6,36]},
+  {"slug":"plum-village-4","title":"Plum Village No.4","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-4/n1","w":1200,"h":1600}],"color":[84,34,39]},
+  {"slug":"plum-village-5","title":"Plum Village No.5","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-5/n1","w":1200,"h":1600}],"color":[113,19,40]},
+  {"slug":"plum-village-6","title":"Plum Village No.6","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-6/n1","w":1200,"h":1600},{"src":"art/plum-village-6/n2","w":1200,"h":1600}],"color":[93,17,57]},
+  {"slug":"plum-village-7","title":"Plum Village No.7","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-7/n1","w":1200,"h":1600}],"color":[71,19,35]},
+  {"slug":"plum-village-8","title":"Plum Village No.8","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-8/n1","w":1200,"h":1600}],"color":[72,6,27]},
+  {"slug":"plum-village-9","title":"Plum Village No.9","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-9/n1","w":1600,"h":1234}],"color":[203,7,33]},
+  {"slug":"plum-village-10","title":"Plum Village No.10","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-10/n1","w":1200,"h":1600}],"color":[225,23,60]},
+  {"slug":"plum-village-11","title":"Plum Village No.11","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-11/n1","w":1600,"h":1075}],"color":[206,9,24]},
+  {"slug":"plum-village-12","title":"Plum Village No.12","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-12/n1","w":1200,"h":1600}],"color":[214,10,16]},
+  {"slug":"plum-village-13","title":"Plum Village No.13","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-13/n1","w":1241,"h":1600}],"color":[216,20,32]},
+  {"slug":"plum-village-14","title":"Plum Village No.14","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-14/n1","w":1454,"h":1600}],"color":[217,22,31]},
+  {"slug":"plum-village-15","title":"Plum Village No.15","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-15/n1","w":1600,"h":1438}],"color":[219,5,5]},
+  {"slug":"plum-village-16","title":"Plum Village No.16","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-16/n1","w":1200,"h":1600}],"color":[91,15,44]},
+  {"slug":"plum-village-17","title":"Plum Village No.17","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-17/n1","w":1600,"h":1197}],"color":[67,21,32]},
+  {"slug":"plum-village-18","title":"Plum Village No.18","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-18/n1","w":1170,"h":1366}],"color":[231,29,25]},
+  {"slug":"plum-village-19","title":"Plum Village No.19","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-19/n1","w":1600,"h":1200}],"color":[33,12,47]},
+  {"slug":"plum-village-20","title":"Plum Village No.20","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-20/n1","w":1319,"h":1600}],"color":[93,10,47]},
+  {"slug":"plum-village-21","title":"Plum Village No.21","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-21/n1","w":1200,"h":1600}],"color":[54,10,65]},
+  {"slug":"plum-village-22","title":"Plum Village No.22","year":"2025","kind":"photo","text":"","images":[{"src":"art/plum-village-22/n1","w":1200,"h":1600},{"src":"art/plum-village-22/n2","w":1200,"h":1600}],"color":[164,19,44]},
+  {"slug":"purple-dusk","title":"Purple dusk","year":"2025","kind":"photo","text":"","images":[{"src":"art/purple-dusk/n1","w":1600,"h":720},{"src":"art/purple-dusk/n2","w":1600,"h":720}],"color":[242,14,33]},
+  {"slug":"blue-dusk","title":"Blue dusk","year":"2025","kind":"photo","text":"","images":[{"src":"art/blue-dusk/n1","w":1600,"h":720}],"color":[225,25,46]},
+  {"slug":"two-swans","title":"Two swans","year":"2025","kind":"photo","text":"","images":[{"src":"art/two-swans/n1","w":144,"h":320}],"color":[350,6,39]},
+  {"slug":"tarpaulin","title":"Tarpaulin","year":"2025","kind":"photo","text":"","images":[{"src":"art/tarpaulin/n1","w":1200,"h":1600}],"color":[27,16,53]},
+  {"slug":"blue-grit","title":"Blue grit","year":"2025","kind":"photo","text":"","images":[{"src":"art/blue-grit/n1","w":1200,"h":1600}],"color":[206,44,41]},
+  {"slug":"lane","title":"Lane","year":"2025","kind":"photo","text":"","images":[{"src":"art/lane/n1","w":1200,"h":1600}],"color":[81,19,42]},
+  {"slug":"green-bowl","title":"Green bowl","year":"2025","kind":"photo","text":"","images":[{"src":"art/green-bowl/n1","w":1200,"h":1600}],"color":[189,31,47]}
 ]

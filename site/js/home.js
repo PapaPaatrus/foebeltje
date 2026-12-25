@@ -1,59 +1,56 @@
-import { load, el, tile, kindName, contactLinks } from './content.js';
+import { load, el, kindName, contactLinks, orders } from './content.js';
+import { makeGrid } from './grid.js';
+import { startBoy } from './boy.js';
 import { startSpill } from './spill.js';
 
 const { works, site } = await load();
-const grid = document.querySelector('.grid');
-const tiles = works.map(w => tile(w, site));
-grid.append(...tiles);
-document.querySelector('.foot').append(el('a', { href: 'about.html', textContent: 'About' }), ...contactLinks(site));
-
+const host = document.querySelector('.grid'), bar = document.querySelector('.bar'), foot = document.querySelector('.foot');
+const grid = makeGrid(host);
+const workTop = () => host.offsetTop - bar.offsetHeight;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const bar = document.querySelector('.bar');
-const workTop = () => grid.offsetTop - bar.offsetHeight;
-const spill = calm ? null : startSpill(tiles, workTop);
+const kinds = Object.keys(site.kinds).filter(k => works.some(w => w.kind === k));
+const years = works.map(w => +w.year);
+document.querySelector('.intro-note').textContent = `${kinds.map(k => kindName(site, k)).join(', ')}. ${Math.min(...years)}–${Math.max(...years)}`;
+foot.append(el('a', { href: 'about.html', textContent: 'About' }), ...contactLinks(site));
 
-// Filters
-const filters = document.querySelector('.filters');
-const kinds = [...new Set(works.map(w => w.kind))];
-for (const k of ['all', ...kinds]) {
-  const b = el('button', { type: 'button', textContent: k === 'all' ? 'All' : kindName(site, k) });
-  b.setAttribute('aria-pressed', k === 'all');
+// Keuzes blijven staan als je terugkomt van een werk
+const state = { kind: 'all', order: 'Colour', ...JSON.parse(sessionStorage.getItem('state') || '{}') };
+let spill = null;
+const show = () => {
+  const list = orders[state.order](works.filter(w => state.kind === 'all' || w.kind === state.kind));
+  grid.show(list);
+  foot.hidden = grid.loops();
+  sessionStorage.setItem('state', JSON.stringify(state));
+  sessionStorage.setItem('order', JSON.stringify(list.map(w => w.slug)));
+  spill?.tiles(grid.first());
+};
+const group = (box, key, options) => options.forEach(([value, name, count]) => {
+  const b = el('button', { type: 'button', textContent: name });
+  if (count) b.append(el('sup', { textContent: count }));
+  b.setAttribute('aria-pressed', state[key] === value);
   b.onclick = () => {
-    for (const o of filters.children) o.setAttribute('aria-pressed', o === b);
-    tiles.forEach(t => { t.hidden = k !== 'all' && t.dataset.kind !== k; });
-    scrollTo(0, workTop());
-    spill?.measure();
+    state[key] = value;
+    for (const o of box.children) o.setAttribute('aria-pressed', o === b);
+    show(); toWork();
   };
-  filters.append(b);
-}
+  box.append(b);
+});
+const toWork = () => scrollTo({ top: workTop() + 1, behavior: 'instant' });
+group(document.querySelector('.filters'), 'kind', [['all', 'All', works.length], ...kinds.map(k => [k, kindName(site, k), works.filter(w => w.kind === k).length])]);
+group(document.querySelector('.order'), 'order', Object.keys(orders).map(o => [o, o]));
+show();
 
-// Zonder muis: het werk in het midden van je scherm krijgt kleur
-const touch = matchMedia('(hover: none)').matches;
-const light = () => {
-  const mid = innerHeight / 2;
-  for (const t of tiles) {
-    if (t.hidden) continue;
-    const r = t.getBoundingClientRect();
-    const inRow = mid >= r.top && mid < r.bottom;
-    // binnen een rij schuift de kleur van links naar rechts terwijl je scrolt
-    const from = r.left / innerWidth, to = r.right / innerWidth, at = (r.bottom - mid) / r.height;
-    t.classList.toggle('lit', inRow && 1 - at >= from - .01 && 1 - at < to + .01);
-  }
-};
-const onScroll = () => {
-  document.body.classList.toggle('at-intro', scrollY < workTop() - innerHeight * .12);
-  if (touch) light();
-};
+const boy = startBoy(calm);
+if (!calm) spill = startSpill(grid.first(), workTop, boy);
+
+const onScroll = () => document.body.classList.toggle('at-intro', scrollY < workTop() - 1);
 addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', onScroll);
+addEventListener('resize', () => { if (grid.refit()) spill?.tiles(grid.first()); onScroll(); });
 
 // Terugkomen waar je was
 history.scrollRestoration = 'manual';
-const nav = performance.getEntriesByType('navigation')[0]?.type;
-const saved = sessionStorage.getItem('scroll');
-const jump = () => scrollTo({ top: workTop(), behavior: 'instant' });
-if (nav === 'back_forward' && saved) scrollTo(0, +saved);
-else if (location.hash === '#work') jump();
+const nav = performance.getEntriesByType('navigation')[0]?.type, saved = +sessionStorage.getItem('scroll');
+if (saved && (nav === 'back_forward' || location.hash === '#work')) { grid.grow(saved); scrollTo({ top: saved, behavior: 'instant' }); if (location.hash === '#work' && saved < workTop()) toWork(); }
+else if (location.hash === '#work') toWork();
 addEventListener('pagehide', () => sessionStorage.setItem('scroll', scrollY));
-document.querySelector('.skip').onclick = e => { e.preventDefault(); jump(); tiles[0].focus({ preventScroll: true }); };
 onScroll();

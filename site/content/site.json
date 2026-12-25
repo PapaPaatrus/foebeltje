@@ -1,12 +1,13 @@
 {
   "kinds": {
-    "drawing": "Drawing",
     "painting": "Painting",
+    "drawing": "Drawing",
     "collage": "Collage",
     "digital": "Digital",
     "landscape": "Landscape",
     "rap": "Rap",
     "poetry": "Poetry",
+    "photo": "Photo",
     "concept": "Concept"
   },
   "about": {

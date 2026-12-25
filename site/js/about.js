@@ -1,8 +1,9 @@
 import { load, el, contactLinks } from './content.js';
 const { site } = await load(), a = site.about;
+const part = (name, ...kids) => el('section', { className: 'split' }, el('h2', { textContent: name }), ...kids);
 document.querySelector('main').append(
-  el('h1', { className: 'lead', textContent: a.lead }),
-  el('div', { className: 'body' }, ...a.text.map(t => el('p', { textContent: t }))),
-  el('ul', { className: 'formats' }, ...a.formats.map(([n, x]) => el('li', {}, n, el('span', { textContent: x })))),
-  el('div', { className: 'teachers' }, el('p', { textContent: a.teachersIntro }), el('ul', {}, ...a.teachers.map(t => el('li', { textContent: t })))),
-  el('div', { className: 'contact' }, ...contactLinks(site)));
+  el('section', { className: 'split lead' }, el('h1', { textContent: a.lead })),
+  part('Foebeltje', el('div', { className: 'body' }, ...a.text.map(t => el('p', { textContent: t })))),
+  part('Forms', el('ul', { className: 'formats' }, ...a.formats.map(([n, x]) => el('li', {}, n, el('span', { textContent: x }))))),
+  part(a.teachersIntro, el('ul', { className: 'formats' }, ...a.teachers.map(t => el('li', { textContent: t })))),
+  part('Contact', el('div', { className: 'formats contact' }, ...contactLinks(site).map(l => el('div', {}, l)))));

@@ -1,9 +1,13 @@
-import { load, el, tile, kindName } from './content.js';
+import { load, el, kindName, workUrl, orders } from './content.js';
 
 const { works, site } = await load();
 const slug = new URLSearchParams(location.search).get('w');
-const i = Math.max(0, works.findIndex(w => w.slug === slug));
-const w = works[i], next = works[(i + 1) % works.length];
+const w = works.find(x => x.slug === slug) ?? works[0];
+// Vorige en volgende volgen de volgorde waarin je aan het kijken was
+const bySlug = new Map(works.map(x => [x.slug, x]));
+let list = JSON.parse(sessionStorage.getItem('order') || '[]').map(s => bySlug.get(s)).filter(Boolean);
+if (!list.includes(w)) list = orders.Colour(works);
+const i = list.indexOf(w), at = n => list[(i + n + list.length) % list.length];
 document.title = `${w.title} — Foebeltje`;
 
 const zoom = document.querySelector('.zoom');
@@ -19,32 +23,26 @@ const open = (im, e) => {
 };
 zoom.onclick = () => zoom.close();
 
-const title = el('h1', { className: 'title' }, el('span', { textContent: w.title }));
+const many = w.images.length > 1;
 const plates = el('div', { className: 'plates' }, ...w.images.map((im, k) => {
   const b = el('button', { type: 'button' }, el('img', {
-    src: `${im.src}.jpg`, width: im.w, height: im.h, alt: `${w.title}${w.images.length > 1 ? `, ${k + 1} of ${w.images.length}` : ''}`,
-    loading: k ? 'lazy' : 'eager',
+    src: `${im.src}.jpg`, width: im.w, height: im.h, alt: `${w.title}${many ? `, ${k + 1} of ${w.images.length}` : ''}`, loading: k ? 'lazy' : 'eager',
   }));
-  b.setAttribute('aria-label', `Zoom in on ${w.title}${w.images.length > 1 ? ` ${k + 1}` : ''}`);
+  b.setAttribute('aria-label', `Zoom in on ${w.title}${many ? ` ${k + 1}` : ''}`);
   b.onclick = e => open(im, e);
   const f = el('figure', { className: 'plate' }, b);
-  if (w.images.length > 1) f.append(el('figcaption', { textContent: `${k + 1} / ${w.images.length}` }));
+  if (many) f.append(el('figcaption', { textContent: `${k + 1} / ${w.images.length}` }));
   return f;
 }));
-const main = document.querySelector('main');
-main.append(title, el('div', { className: 'meta' }, el('b', { textContent: w.year }), el('span', { textContent: kindName(site, w.kind) })));
-if (w.audio) main.append(el('div', { className: 'words' }, el('audio', { src: w.audio, controls: true })));
-if (w.text) main.append(el('div', { className: 'words', textContent: w.text }));
-const nt = tile(next, site); nt.querySelector('.cap').remove();
-main.append(plates, el('div', { className: 'next' },
-  el('a', { href: nt.href }, el('p', { textContent: 'Next' }), el('p', { className: 'next-title', textContent: next.title })), nt));
-nt.setAttribute('aria-hidden', 'true'); nt.tabIndex = -1;
-
-// Titel vult de breedte, met een maximum
-const fit = () => {
-  const s = title.firstChild;
-  title.style.fontSize = '100px';
-  const room = title.clientWidth - 2 * parseFloat(getComputedStyle(title).paddingLeft);
-  title.style.fontSize = Math.min(100 * room / s.getBoundingClientRect().width, innerWidth * .11, 170) + 'px';
-};
-fit(); addEventListener('resize', fit); document.fonts.load('900 100px Anybody').then(fit);
+const turn = (x, name) => el('a', { href: workUrl(x) }, el('span', { textContent: name }), el('b', { textContent: x.title }));
+const side = el('div', { className: 'side' }, el('h1', { className: 'title', textContent: w.title }),
+  el('div', { className: 'meta' }, kindName(site, w.kind), el('span', { textContent: w.year })));
+if (w.audio) side.append(el('audio', { src: w.audio, controls: true }));
+if (w.text) side.append(el('div', { className: 'words', textContent: w.text }));
+side.append(el('nav', { className: 'turn' }, turn(at(-1), 'Previous'), turn(at(1), 'Next')));
+document.querySelector('main').append(el('div', { className: 'split' }, side, plates));
+addEventListener('keydown', e => {
+  if (zoom.open || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowRight') location.href = workUrl(at(1));
+  if (e.key === 'ArrowLeft') location.href = workUrl(at(-1));
+});

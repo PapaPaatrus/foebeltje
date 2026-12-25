@@ -16,7 +16,7 @@ function run(a) {
     w = $.CGImageGetWidth(img); h = $.CGImageGetHeight(img);
   }
   const size = [];
-  for (const [max, end, q] of [[2000, '.jpg', .82], [760, '-s.jpg', .76]]) {
+  for (const [max, end, q] of [[1600, ".jpg", .7], [760, '-s.jpg', .7]]) {
     const k = Math.min(1, max / Math.max(w, h)), W = Math.round(w*k), H = Math.round(h*k);
     const ctx = $.CGBitmapContextCreate($(), W, H, 8, 0, $.CGColorSpaceCreateWithName($.kCGColorSpaceSRGB), 5);
     $.CGContextSetRGBFillColor(ctx, 1, 1, 1, 1);

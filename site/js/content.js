@@ -11,18 +11,14 @@ export const el = (tag, props = {}, ...kids) => {
 };
 export const kindName = (site, k) => site.kinds[k] ?? k;
 export const workUrl = w => `work.html?w=${encodeURIComponent(w.slug)}`;
-export const picture = im => el('img', {
-  src: `${im.src}-s.jpg`, width: im.w, height: im.h, alt: '',
-  className: im.w >= im.h ? 'lying' : 'standing',
-});
-export const tile = (w, site) => {
-  const a = el('a', { className: 'tile', href: workUrl(w) },
-    el('div', { className: 'frame' }, picture(w.images[0])),
-    el('div', { className: 'cap' }, el('b', { textContent: w.title }),
-      el('span', { textContent: `${kindName(site, w.kind)}, ${w.year}` })));
-  a.dataset.kind = w.kind;
-  return a;
+
+// Volgorde. Kleur: rood, oranje, geel, groen, blauw, paars, donker, licht, en dan weer rood. Een cirkel zonder einde.
+const tone = ({ color: c }) => !c ? 900 : c[1] < 9 ? 400 + c[2] : (c[0] + 25) % 360;
+export const orders = {
+  Colour: works => [...works].sort((a, b) => tone(a) - tone(b)),
+  Year: works => [...works].sort((a, b) => b.year - a.year),
 };
+
 export const contactLinks = site => {
   const { email, instagram } = site.contact, out = [];
   if (email) out.push(el('a', { href: `mailto:${email}`, textContent: email }));
