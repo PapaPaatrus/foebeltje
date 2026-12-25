@@ -42,42 +42,34 @@ ul { list-style: none; padding: 0; }
 .at-intro .bar .mark { visibility: hidden; }
 
 /* Voorpagina */
-.intro { height: 400vh; background: var(--night); color: var(--grain); }
+.intro { height: 560vh; background: var(--night); color: var(--grain); }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .stage h1 { position: absolute; left: var(--edge); top: 13px; font-weight: 900; font-size: clamp(55px, 8.2vw, 233px); letter-spacing: -.055em; line-height: .9; margin-left: -.05em; }
 .intro-note { position: absolute; left: var(--edge); bottom: 21px; max-width: 21em; color: color-mix(in srgb, var(--grain) 72%, transparent); }
 .boy, .spill { position: absolute; inset: 0; width: 100%; height: 100%; }
 .spill { position: fixed; z-index: 5; pointer-events: none; }
 
-/* Catalogus: elke rij bestaat uit gulden rechthoeken */
-.grid { position: relative; z-index: 2; background: var(--paper); min-height: 100vh; }
+/* Catalogus: vier blokken breed. Een blok van twee breed is precies een gulden rechthoek (2 : 1,236). */
+.grid { position: relative; z-index: 2; background: var(--paper); min-height: 100vh; --cols: 4; }
 .home .grid { margin-top: calc(-100vh + var(--bar)); }
-.row { display: grid; grid-template-columns: repeat(var(--rects), minmax(0, 1fr)); aspect-ratio: calc(var(--rects) * var(--phi)); }
-.rect { display: grid; grid-template-columns: minmax(0, 1.618fr) minmax(0, .618fr) minmax(0, .382fr); grid-template-rows: minmax(0, 1fr) minmax(0, .618fr); grid-template-areas: "big mid mid" "big small note"; }
-.rect.b { grid-template-columns: minmax(0, .382fr) minmax(0, .618fr) minmax(0, 1.618fr); grid-template-areas: "mid mid big" "note small big"; }
-.rect.c { grid-template-rows: minmax(0, .618fr) minmax(0, 1fr); grid-template-areas: "big small note" "big mid mid"; }
-.rect.d { grid-template-columns: minmax(0, .382fr) minmax(0, .618fr) minmax(0, 1.618fr); grid-template-rows: minmax(0, .618fr) minmax(0, 1fr); grid-template-areas: "note small big" "mid mid big"; }
+.group { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-rows: calc(100cqw / var(--cols) * 1.236); }
+.grid { container-type: inline-size; }
+.group:not(.short) { height: calc(100cqw / var(--cols) * 1.236 * 8 / var(--cols)); }
 .cell { position: relative; box-shadow: inset -1px -1px 0 var(--line); display: block; overflow: hidden; }
-.big { grid-area: big; } .mid { grid-area: mid; } .small { grid-area: small; } .note { grid-area: note; }
+.wide { grid-column: span 2; }
+.tall { grid-row: span 2; }
 .frame { position: absolute; inset: 34px 34px 55px; }
-.mid .frame { inset: 21px 21px 44px; }
-.small .frame { inset: 13px; }
-.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .45s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
-.frame .other { opacity: 0; }
+.frame img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; transition: opacity .35s ease, transform .55s cubic-bezier(.2, .8, .2, 1); }
+.pile .frame img { transform: translate(calc((var(--d, 3) - 1) * 6px), calc((1 - var(--d, 3)) * 6px)); box-shadow: 0 0 0 1px rgb(0 0 0 / .07); }
 .cap { position: absolute; left: 13px; right: 13px; bottom: 11px; display: flex; justify-content: space-between; gap: 13px; line-height: 1.3; }
 .cap b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cap span { color: var(--quiet); font-variant-numeric: tabular-nums; }
-.note { padding: 13px; line-height: 1.3; align-content: end; }
-.note span { display: block; color: var(--quiet); }
-.b .note, .d .note { text-align: right; }
-.cell.away img { opacity: 0; transition: none; }
-.lit .has-other { opacity: 0; } .lit .other { opacity: 1; }
+.cap span { color: var(--quiet); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cell.away img { opacity: 0 !important; transition: none; }
 @media (hover: hover) {
   /* Blijf je even hangen, dan valt de rest weg */
-  body:not(.at-intro) .grid:has(a.cell:hover) a.cell:not(:hover) img:not(.other) { opacity: .3; transition: opacity .8s ease .7s; }
-  a.cell:hover .has-other { opacity: 0; }
-  a.cell:hover .other { opacity: 1; }
-  a.cell:hover .alone { transform: scale(1.9); }
+  .cell .frame { transition: opacity .5s ease; }
+  body:not(.at-intro) .grid:has(a.cell:hover) a.cell:not(:hover) .frame { opacity: .3; transition: opacity .8s ease .9s; }
+  a.cell.alone:hover img { transform: scale(1.618); }
 }
 .foot { position: relative; z-index: 2; background: var(--paper); padding: 89px var(--edge) 21px; display: flex; gap: 34px; }
 .foot[hidden] { display: none; }
@@ -122,10 +114,10 @@ audio { width: 100%; margin-top: 34px; }
   .filters button, .order button, .bar .right { padding: 8px 0; }
   .order { gap: 13px; } .order + .right { margin-left: 0; }
   .stage h1 { top: 89px; font-size: 21.5vw; }
-  .frame, .mid .frame { inset: 13px 13px 34px; }
-  .small .frame { inset: 8px; }
+  .grid { --cols: 2; }
+  .frame { inset: 21px 21px 42px; }
   .cap { left: 8px; right: 8px; bottom: 8px; font-size: 11px; }
-  .cap span, .rect .note > *, .intro-note { display: none; }
+  .intro-note { display: none; }
   .split { grid-template-columns: minmax(0, 1fr); }
   .side { position: static; height: auto; padding-bottom: 34px; }
   .turn { margin-top: 34px; }

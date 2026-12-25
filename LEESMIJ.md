@@ -14,12 +14,16 @@
 - `site/content/works.json`: titels, jaartallen, teksten. `color` bepaalt de plek in de kleurvolgorde en wordt vanzelf berekend. Weghalen zonder te wissen: zet `"hidden": true,` bij het werk.
 - `site/content/site.json`: teksten van About, e-mail en Instagram (leeg = niet zichtbaar).
 - `site/css/style.css`: bovenaan staan de kleuren, lijnen en maten.
-- `site/js/grid.js`: het guldensnederaster en het oneindig scrollen.
-- `site/js/boy.js`: de jongen van korrels.
-- `site/js/spill.js`: het werk dat uit zijn mond komt.
+- `site/js/grid.js`: het raster van vier blokken breed, de stapels en het oneindig scrollen. `RHYTHM` bepaalt waar een blok twee breed of twee hoog is.
+- `site/js/boy.js`: de jongen van korrels: de stroming, de kunst in hem, het trillen en zijn ogen. `WORD` is het woord in zijn ogen.
+- `site/js/spill.js`: het overgeven: klappen, druipen en landen in het raster.
 
 Online hoort alleen de map `site`. De rest van deze map blijft op je eigen Mac.
 
 ## Versies
 - `versies/versie-1/`: een complete kopie van de eerste site, alleen op je Mac.
-- In GitHub Desktop, onder **Current Branch**: `main` is wat online staat, `versie-2` is de nieuwe.
+- `versies/versie-2/`: de tweede, met 209 losse werken.
+- In GitHub Desktop, onder **Current Branch**: `main` is wat online staat, `versie-3` is de nieuwste.
+
+## Series
+Eén regel in `works.json` is één blok. Alle beelden onder `images` vormen samen de stapel; het eerste ligt bovenop.

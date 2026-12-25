@@ -20,8 +20,9 @@ export const orders = {
 };
 
 export const contactLinks = site => {
-  const { email, instagram } = site.contact, out = [];
+  const { email, instagram, linkedin } = site.contact, out = [];
   if (email) out.push(el('a', { href: `mailto:${email}`, textContent: email }));
   if (instagram) out.push(el('a', { href: `https://instagram.com/${instagram}`, textContent: 'Instagram' }));
+  if (linkedin) out.push(el('a', { href: `https://www.linkedin.com/in/${linkedin}/`, textContent: 'LinkedIn' }));
   return out;
 };

@@ -40,12 +40,12 @@ group(document.querySelector('.filters'), 'kind', [['all', 'All', works.length],
 group(document.querySelector('.order'), 'order', Object.keys(orders).map(o => [o, o]));
 show();
 
-const boy = startBoy(calm);
+const boy = startBoy(calm, works);
 if (!calm) spill = startSpill(grid.first(), workTop, boy);
 
 const onScroll = () => document.body.classList.toggle('at-intro', scrollY < workTop() - 1);
 addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', () => { if (grid.refit()) spill?.tiles(grid.first()); onScroll(); });
+addEventListener('resize', () => { onScroll(); });
 
 // Terugkomen waar je was
 history.scrollRestoration = 'manual';

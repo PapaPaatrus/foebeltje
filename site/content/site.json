@@ -13,8 +13,10 @@
   "about": {
     "lead": "Experience first. Understanding may follow, or not.",
     "text": [
-      "Foebeltje is the work of Menno Poorthuis, who graduated in landscape architecture. The drawings, paintings and collages here come from the hands and from the place where they were made: a sketchbook, a lawn, an earlier layer.",
-      "The next thing usually starts before the last one is finished. It belongs to no group. It is allowed to be complex, and it is fine if reason doesn't get it.",
+      "Foebeltje is the work of Menno Poorthuis. Small boy, full lungs.",
+      "He studied landscape architecture in Wageningen and Delft, and quietly turned it into a kind of art school. Where others began with logic, he began with intuition. At Sabancı University in Istanbul he went looking for the artist in himself, and fell in love with the arts.",
+      "How do you combine black with white? The truth is usually somewhere in between. So the drawings, paintings, collages and landscapes here come from the hands, and from the place where they were made: a sketchbook, a lawn, the underside of a motorway, an earlier layer.",
+      "The next thing starts before the last one is finished. It belongs to no group. It is allowed to be complex, and it is fine if reason doesn't get it.",
       "The maker is not the middle of it. More of an antenna, for whatever wants to be made."
     ],
     "formats": [
@@ -25,7 +27,7 @@
       ["Concepts", ".ai"]
     ],
     "teachersIntro": "For my teachers",
-    "teachers": ["Ram Dass", "Marion Roesink", "Thich Nhat Hanh"]
+    "teachers": ["Ram Dass", "Marion Elichalt-Roesink", "Thich Nhat Hanh"]
   },
-  "contact": { "email": "foebeltje@hotmail.com", "instagram": "foebeltje" }
+  "contact": { "email": "foebeltje@hotmail.com", "instagram": "foebeltje", "linkedin": "menno-poorthuis-7aa8b1232" }
 }
