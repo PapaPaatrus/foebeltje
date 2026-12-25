@@ -53,3 +53,5 @@ added.each do |w, path|
   FileUtils.mv(path, to)
   puts "Toegevoegd: #{w['title']} (#{w['year']}, #{w['kind']}, #{w['images'].size} beeld)"
 end
+
+load "#{ROOT}/tools/light.rb"

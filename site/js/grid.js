@@ -1,6 +1,6 @@
 // De catalogus: vier blokken breed (telefoon: twee). Af en toe is er één blok twee breed of twee hoog.
 // Elk blok is een stapel: beweeg opzij en je bladert door de beelden die bij elkaar horen.
-import { el, workUrl } from './content.js';
+import { el, workUrl, small, large } from './content.js';
 
 const LOOP_FROM = 10;                              // minder series dan dit: gewoon één keer laten zien
 const UNITS = 8;                                   // een groep vult 4x2 vakken (telefoon 2x4)
@@ -9,13 +9,15 @@ const PLACES = [1, 3, 0, 5, 2, 4];                 // waar in de groep het dubbe
 const shapeOf = w => w.images[w.double - 1].w > w.images[w.double - 1].h ? 'wide' : 'tall';
 
 const cell = (w, shape) => {
-  const n = w.images.length, start = shape ? w.double - 1 : 0, big = shape === 'wide' ? '.jpg' : '-s.jpg';
+  const n = w.images.length, start = shape ? w.double - 1 : 0;
+  let ready = 0;                                   // 0: nog niks laden, 1: alleen het bovenste beeld, 2: de hele stapel
   const frame = el('div', { className: 'frame' }), sheets = [];
   const num = el('span', { textContent: w.year });
   const a = el('a', { className: `cell ${shape}${n > 1 ? ' pile' : ' alone'}`, href: workUrl(w) }, frame,
     el('div', { className: 'cap' }, el('b', { textContent: w.title }), num));
   a.setAttribute('aria-label', `${w.title}, ${w.year}${n > 1 ? `, ${n} images` : ''}`);
-  const sheet = j => sheets[j] ??= frame.appendChild(el('img', { alt: '', decoding: 'async', width: w.images[j].w, height: w.images[j].h, src: w.images[j].src + big }));
+  const fetchIt = j => { if (sheets[j] && !sheets[j].src && ready > (j === start ? 0 : 1)) sheets[j].src = small(w.images[j]); };
+  const sheet = j => { sheets[j] ??= frame.appendChild(el('img', { alt: '', decoding: 'async', width: w.images[j].w, height: w.images[j].h })); fetchIt(j); return sheets[j]; };
   let top = -1;
   const lay = (k, touched) => {
     if (k === top) return;
@@ -28,6 +30,14 @@ const cell = (w, shape) => {
     num.textContent = touched && n > 1 ? `${k + 1} / ${n}` : w.year;
   };
   lay(start);
+  a.wake = level => {
+    if (level <= ready) return;
+    ready = level;
+    for (let j = 0; j < n; j++) fetchIt(j);
+    // Breed blok: eerst snel het kleine beeld, daarna het scherpe
+    if (level > 1 && shape === 'wide') { const sharp = new Image(); sharp.src = large(w.images[start]); sharp.decode().then(() => { sheets[start].src = sharp.src; }).catch(() => {}); }
+  };
+  a.addEventListener('click', () => { sheets[top].style.viewTransitionName = 'work'; });     // groeit door naar de pagina van het werk
   a.next = () => lay((top + 1) % n, true);
   a.rest = () => { top = -1; lay(start); };
   a.onpointermove = e => {
@@ -46,7 +56,7 @@ export function makeGrid(host) {
   const loops = () => list.length >= LOOP_FROM;
   const cols = () => innerWidth > 860 ? 4 : 2;
   const height = () => host.clientWidth / cols() * 1.236 * UNITS / cols();
-  const near = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? fill(e.target) : rows.indexOf(e.target) > 1 && empty(e.target)), { rootMargin: '1200px 0px' });
+  const near = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? (fill(e.target), [...e.target.children].forEach(c => c.wake(2))) : rows.indexOf(e.target) > 1 && empty(e.target)), { rootMargin: '1200px 0px' });
   // Zonder muis bladert het blok in het midden van je scherm vanzelf
   const touch = matchMedia('(hover: none)').matches, lit = new Set();
   const middle = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) lit.add(e.target); else if (lit.delete(e.target)) e.target.rest(); }), { rootMargin: '-30% 0px -30% 0px', threshold: .6 });

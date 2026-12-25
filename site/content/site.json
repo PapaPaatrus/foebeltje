@@ -25,9 +25,7 @@
       ["Landscape", ".png"],
       ["Poetry", ".doc"],
       ["Concepts", ".ai"]
-    ],
-    "teachersIntro": "For my teachers",
-    "teachers": ["Ram Dass", "Marion Elichalt-Roesink", "Thich Nhat Hanh"]
+    ]
   },
   "contact": { "email": "foebeltje@hotmail.com", "instagram": "foebeltje", "linkedin": "menno-poorthuis-7aa8b1232" }
 }

@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="js/content.js">
+<link rel="preload" as="fetch" crossorigin href="content/works.json">
+<link rel="preload" as="fetch" crossorigin href="content/site.json">
+<script type="module" blocking="render" src="js/work.js"></script>
 <title>Foebeltje</title>
 </head>
 <body class="single">
@@ -15,6 +20,5 @@
 </header>
 <main></main>
 <dialog class="zoom" aria-label="Zoomed image"></dialog>
-<script type="module" src="js/work.js"></script>
 </body>
 </html>

@@ -21,6 +21,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 ul { list-style: none; padding: 0; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @view-transition { navigation: auto; }
+::view-transition-group(work) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
 
 /* Balk: naam op de kantlijn, menu op de gulden snede */
 .bar { position: sticky; top: 0; z-index: 6; height: var(--bar); padding: 0 var(--edge); display: flex; align-items: center; background: var(--paper); border-bottom: 1px solid var(--line); }

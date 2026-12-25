@@ -1,4 +1,4 @@
-import { load, el, kindName, workUrl, orders } from './content.js';
+import { load, el, kindName, workUrl, orders, small, large } from './content.js';
 
 const { works, site } = await load();
 const slug = new URLSearchParams(location.search).get('w');
@@ -26,8 +26,10 @@ zoom.onclick = () => zoom.close();
 const many = w.images.length > 1;
 const plates = el('div', { className: 'plates' }, ...w.images.map((im, k) => {
   const b = el('button', { type: 'button' }, el('img', {
-    src: `${im.src}.jpg`, width: im.w, height: im.h, alt: `${w.title}${many ? `, ${k + 1} of ${w.images.length}` : ''}`, loading: k ? 'lazy' : 'eager',
+    src: large(im), width: im.w, height: im.h, alt: `${w.title}${many ? `, ${k + 1} of ${w.images.length}` : ''}`, loading: k ? 'lazy' : 'eager',
   }));
+  b.firstChild.style.background = `url(${small(im)}) center / 100% 100%`;       // het kleine beeld staat er meteen
+  if (!k) b.firstChild.style.viewTransitionName = 'work';
   b.setAttribute('aria-label', `Zoom in on ${w.title}${many ? ` ${k + 1}` : ''}`);
   b.onclick = e => open(im, e);
   const f = el('figure', { className: 'plate' }, b);

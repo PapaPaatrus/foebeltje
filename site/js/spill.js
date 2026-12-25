@@ -31,12 +31,13 @@ export function startSpill(tiles, workTop, boy) {
   }); };
 
   const prepare = () => {
+    const have = imgs.filter(im => im.naturalWidth);
+    if (!have.length) return;
     sprites = [];
-    letters.forEach((l, i) => { l.style.backgroundImage = `url(${imgs[(i * 3 + 1) % imgs.length].src})`; });
+    letters.forEach((l, i) => { l.style.backgroundImage = `url(${have[(i * 3 + 1) % have.length].src})`; });
     // Snippers: scheve stukjes uit het echte werk
     for (let i = 0; i < 72; i++) {
-      const im = imgs[i % imgs.length];
-      if (!im.naturalWidth) continue;
+      const im = have[i % have.length];
       const c = Object.assign(document.createElement('canvas'), { width: 150, height: 150 }), g = c.getContext('2d'), n = 5 + Math.floor(rnd() * 5);
       g.beginPath();
       for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 + rnd() * .5, r = 34 + rnd() * 40; g.lineTo(75 + Math.cos(a) * r, 75 + Math.sin(a) * r * .8); }
@@ -147,7 +148,8 @@ export function startSpill(tiles, workTop, boy) {
     imgs.forEach(im => { im.width0 = +im.getAttribute('width'); im.height0 = +im.getAttribute('height'); });
     aim(); measure();
     const mine = imgs;
-    Promise.all(imgs.map(im => im.decode().catch(() => {}))).then(() => { if (mine === imgs) { prepare(); wake(); } });
+    const cut = n => Promise.all(imgs.slice(0, n).map(im => im.decode().catch(() => {}))).then(() => { if (mine === imgs) { prepare(); wake(); } });
+    cut(4).then(() => cut(imgs.length));             // met vier werken kan hij al beginnen
   };
   use(tiles);
   return { tiles: use };
