@@ -17,7 +17,6 @@
 - `site/js/grid.js`: het raster van vier blokken breed, de stapels. Een werk krijgt alleen een dubbel blok als er `"double": 1` bij staat in `works.json`; het getal is het beeld uit de stapel dat breed of hoog genoeg is.
 - `site/js/boy.js`: de jongen van korrels: de stroming, de kunst in hem, de kleurgolven en het vooroverbuigen.
 - `site/js/spill.js`: het overgeven, het schilderij dat het logo eraf tikt, en het vloeien naar het raster.
-- `site/js/dragon.js`: de draak en de geschreven letters. `site/js/end.js`: de onderpagina: eten, poepen, krassen, en wat er bij de vijf staartpunten staat.
 - Link bij een werk (bijvoorbeeld een film): `"link": ["Watch the film", "https://..."]` in `works.json`.
 
 Online hoort alleen de map `site`. De rest van deze map blijft op je eigen Mac.
@@ -28,6 +27,7 @@ Online hoort alleen de map `site`. De rest van deze map blijft op je eigen Mac.
 - `versies/versie-3/`: de derde, met BABY in zijn ogen.
 - `versies/versie-4/`: de vierde, met de reus en de bakstenen muur vol kunst.
 - `versies/versie-5/` en `versies/versie-6/`: de rustige kleurbal en de snelle versie.
+- `versies/versie-7/`: met de getekende draak als einde. Die staat niet online.
 - In GitHub Desktop, onder **Current Branch**: `main` is wat online staat, de andere takken zijn de bewaarde versies.
 
 ## Series
