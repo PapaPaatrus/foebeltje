@@ -32,3 +32,6 @@ Online hoort alleen de map `site`. De rest van deze map blijft op je eigen Mac.
 
 ## Series
 Eén regel in `works.json` is één blok. Alle beelden onder `images` vormen samen de stapel; het eerste ligt bovenop.
+
+## Adres
+- De site staat op `foebeltje.com` (gekocht bij OVHcloud, verlengt in december 2027). OVH wijst naar GitHub Pages; bij GitHub staat het adres onder Settings, Pages.
