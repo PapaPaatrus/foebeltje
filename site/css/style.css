@@ -27,7 +27,7 @@ ul { list-style: none; padding: 0; }
 .bar { position: sticky; top: 0; z-index: 6; height: var(--bar); padding: 0 var(--edge); display: flex; align-items: center; background: var(--paper); border-bottom: 1px solid var(--line); }
 .mark { font-weight: 900; font-size: 21px; letter-spacing: -.03em; line-height: 1; }
 /* Het logo: Menno's eigen tekening, met alle spikkels. Neemt de kleur van de tekst aan */
-.rune { display: block; aspect-ratio: 962 / 1000; background: currentColor; -webkit-mask: url(../art/rune.svg?v=10) center / contain no-repeat; mask: url(../art/rune.svg?v=10) center / contain no-repeat; }
+.rune { display: block; aspect-ratio: 962 / 1000; background: currentColor; -webkit-mask: url(../art/rune.svg?v=11) center / contain no-repeat; mask: url(../art/rune.svg?v=11) center / contain no-repeat; }
 .mark { display: flex; align-items: center; gap: 8px; }
 .mark .rune { height: 34px; }
 .seal { position: absolute; left: var(--edge); bottom: 21px; height: 89px; }

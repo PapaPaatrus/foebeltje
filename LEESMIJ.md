@@ -37,5 +37,5 @@ Eén regel in `works.json` is één blok. Alle beelden onder `images` vormen sam
 - De site staat op `foebeltje.com` (gekocht bij OVHcloud, verlengt in december 2027). OVH wijst naar GitHub Pages; bij GitHub staat het adres onder Settings, Pages.
 
 ## Logo
-- `site/art/rune.svg`: het logo (ontwerp 9, gespiegeld zodat hij je naam uitspuugt, met alle spikkels). Het neemt vanzelf de kleur van de tekst aan.
+- `site/art/rune.svg`: het logo (ontwerp "9man opgezwolgen", met het oog, gespiegeld zodat hij je naam uitspuugt, met alle spikkels). Het neemt vanzelf de kleur van de tekst aan.
 - `site/art/icon.svg`, `icon-*.png` en `site/favicon.ico`: het vereenvoudigde icoontje voor het tabblad en het beginscherm van je telefoon.
