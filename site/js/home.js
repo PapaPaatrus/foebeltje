@@ -14,6 +14,7 @@ const years = works.map(w => +w.year);
 document.querySelector('.intro-note').textContent = `${kinds.map(k => kindName(site, k)).join(', ')}. ${Math.min(...years)}–${Math.max(...years)}`;
 document.querySelector('.foot').append(
   el('div', { className: 'reach' }, ...contactLinks(site)),
+  el('i', { className: 'rune' }),
   el('div', { className: 'small' }, el('span', { textContent: `© ${biz.name}` }), el('span', { textContent: `KvK ${biz.kvk}` }), el('span', { textContent: biz.place }), el('a', { href: 'about.html', textContent: 'About' })));
 
 // Keuzes blijven staan als je terugkomt van een werk

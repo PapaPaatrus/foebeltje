@@ -26,6 +26,11 @@ ul { list-style: none; padding: 0; }
 /* Balk: naam op de kantlijn, menu op de gulden snede */
 .bar { position: sticky; top: 0; z-index: 6; height: var(--bar); padding: 0 var(--edge); display: flex; align-items: center; background: var(--paper); border-bottom: 1px solid var(--line); }
 .mark { font-weight: 900; font-size: 21px; letter-spacing: -.03em; line-height: 1; }
+/* Het logo: Menno's eigen tekening, met alle spikkels. Neemt de kleur van de tekst aan */
+.rune { display: block; aspect-ratio: 962 / 1000; background: currentColor; -webkit-mask: url(../art/rune.svg) center / contain no-repeat; mask: url(../art/rune.svg) center / contain no-repeat; }
+.mark { display: flex; align-items: center; gap: 8px; }
+.mark .rune { height: 34px; }
+.seal { position: absolute; right: var(--edge); bottom: 21px; height: 89px; }
 .right { margin-left: auto; }
 .filters, .order { display: flex; gap: 21px; }
 .filters button, .order button, .bar .right { color: var(--quiet); white-space: nowrap; padding: 13px 0; transition: color .2s; }
@@ -77,6 +82,7 @@ ul { list-style: none; padding: 0; }
 .watch:hover, .small a:hover, .contact a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .foot { position: relative; z-index: 2; background: var(--paper); padding: 89px var(--edge) 21px; }
+.foot .rune { position: absolute; right: var(--edge); bottom: 21px; height: 233px; }
 .reach { display: flex; flex-wrap: wrap; gap: 0 34px; font-weight: 700; font-size: clamp(21px, 2.4vw, 42px); letter-spacing: -.03em; line-height: 1.3; }
 .reach a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .small { display: flex; flex-wrap: wrap; gap: 2px 21px; margin-top: 55px; opacity: .62; }
@@ -125,7 +131,12 @@ audio { width: 100%; margin-top: 34px; }
   .frame { inset: 21px 21px 42px; }
   .cap { left: 8px; right: 8px; bottom: 8px; font-size: 11px; }
   .intro-note { display: none; }
+  .mark .rune { height: 28px; }
+  .seal { height: 55px; }
   .foot { padding-top: 55px; }
+  .foot .rune { position: static; height: 144px; margin-bottom: 34px; }
+  .foot { display: flex; flex-direction: column; }
+  .foot .rune { order: -1; align-self: flex-start; }
   .reach { display: grid; font-size: 24px; }
   .small { margin-top: 34px; font-size: 11px; }
   .split { grid-template-columns: minmax(0, 1fr); }
